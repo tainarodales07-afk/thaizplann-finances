@@ -1,0 +1,148 @@
+<div class="wishlist-container">
+  <!-- ADICIONAR ISTO -->
+  <% if flash[:notice] %>
+    <div class="alert-success">
+      <%= flash[:notice] %>
+    </div>
+  <% end %>
+
+  <% if flash[:alert] %>
+    <div class="alert-error">
+      <%= flash[:alert] %>
+    </div>
+  <% end %>
+
+  <!-- Header -->
+  <div class="wishlist-header">
+    <div class="header-left">
+      <button class="hamburger-menu" onclick="toggleSidebar()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <h1>Lista de Desejos</h1>
+    </div>
+    <%= link_to "+ Adicionar", new_wishlist_path, class: "btn-add-wishlist" %>
+  </div>
+
+  <!-- Filtros de Prioridade -->
+  <div class="wishlist-filters">
+    <%= link_to "Todos (#{current_user.wishlists.not_purchased.count})", 
+        wishlists_path(priority: 'todos'), 
+        class: "filter-tab #{params[:priority].blank? || params[:priority] == 'todos' ? 'active' : ''}" %>
+    
+    <%= link_to "Altos (#{current_user.wishlists.not_purchased.alta.count})", 
+        wishlists_path(priority: 'alta'), 
+        class: "filter-tab #{params[:priority] == 'alta' ? 'active' : ''}" %>
+    
+    <%= link_to "Médios (#{current_user.wishlists.not_purchased.media.count})", 
+        wishlists_path(priority: 'media'), 
+        class: "filter-tab #{params[:priority] == 'media' ? 'active' : ''}" %>
+    
+    <%= link_to "Baixos (#{current_user.wishlists.not_purchased.baixa.count})", 
+        wishlists_path(priority: 'baixa'), 
+        class: "filter-tab #{params[:priority] == 'baixa' ? 'active' : ''}" %>
+  </div>
+
+  <!-- Lista de Desejos Ativos -->
+  <div class="wishlist-section">
+    <% if @wishlists.any? %>
+      <div class="wishlist-items">
+        <% @wishlists.each do |item| %>
+          <div class="wishlist-card">
+            <div class="wishlist-card-header">
+              <div class="item-title-row">
+                <span class="item-emoji"><%= item.emoji %></span>
+                <h3><%= item.name %></h3>
+              </div>
+              <span class="item-priority <%= item.priority %>">
+                <%= item.priority_badge[:text] %>
+              </span>
+            </div>
+
+            <div class="wishlist-card-body">
+              <!-- Preço -->
+              <div class="item-price">
+                R$ <%= number_with_precision(item.amount, precision: 2, delimiter: '.', separator: ',') %>
+              </div>
+
+              <!-- Status de Orçamento -->
+              <% if item.can_afford?(@available_budget) %>
+                <div class="budget-status can-afford">
+                  ✓ Pode comprar agora!
+                </div>
+              <% else %>
+                <div class="budget-status cannot-afford">
+                  ⏱ Fora do orçamento
+                </div>
+              <% end %>
+
+              <!-- Ações -->
+              <div class="wishlist-actions">
+                <% if item.can_afford?(@available_budget) %>
+                  <%= button_to purchase_wishlist_path(item), 
+                      method: :post, 
+                      class: "btn-purchase", 
+                      data: { confirm: "Confirmar compra de #{item.name}?" } do %>
+                    Comprar
+                  <% end %>
+                <% else %>
+                  <button class="btn-save" disabled title="Orçamento insuficiente">
+                    Economizar
+                  </button>
+                <% end %>
+
+                <div class="item-action-buttons">
+                  <%= link_to "✏️", edit_wishlist_path(item), class: "btn-icon-small", title: "Editar" %>
+                  <%= button_to "🗑️", wishlist_path(item), 
+                      method: :delete, 
+                      class: "btn-icon-small delete", 
+                      title: "Excluir",
+                      data: { confirm: "Tem certeza que deseja excluir este item?" } %>
+                </div>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <!-- Estado Vazio -->
+      <div class="empty-wishlist">
+        <div class="empty-icon">🛍️</div>
+        <h2>Sua lista de desejos está vazia</h2>
+        <p>Adicione itens que você deseja comprar e acompanhe seu progresso!</p>
+        <%= link_to "Adicionar Primeiro Item", new_wishlist_path, class: "btn-primary-large" %>
+      </div>
+    <% end %>
+  </div>
+
+  <!-- Itens Comprados -->
+  <% if @purchased_items.any? %>
+    <div class="purchased-section">
+      <h2>✓ Itens Comprados</h2>
+      <div class="purchased-items">
+        <% @purchased_items.each do |item| %>
+          <div class="purchased-card">
+            <div class="purchased-info">
+              <span class="item-emoji-small"><%= item.emoji %></span>
+              <div>
+                <h4><%= item.name %></h4>
+                <p class="purchased-date">
+                  Comprado em <%= item.purchased_at.strftime("%d/%m/%Y") %>
+                </p>
+              </div>
+            </div>
+            <div class="purchased-price">
+              R$ <%= number_with_precision(item.amount, precision: 2, delimiter: '.', separator: ',') %>
+            </div>
+            <%= button_to "🗑️", wishlist_path(item), 
+                method: :delete, 
+                class: "btn-icon-small delete", 
+                title: "Excluir",
+                data: { confirm: "Excluir este item do histórico?" } %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+</div>

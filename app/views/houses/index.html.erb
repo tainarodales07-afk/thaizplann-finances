@@ -1,0 +1,24 @@
+<h1>Casa Virtual</h1>
+
+<% if @has_house %>
+  <div class="houses-header">
+    <h2>Minhas casas</h2>
+
+    <%= link_to "+ Criar casa", new_house_path, class: "btn-secondary" %>
+  </div>
+
+  <ul class="houses-list">
+    <% @houses.each do |house| %>
+      <li class="house-item <%= 'active' if session[:current_house_id] == house.id %>">
+      <%= button_to house.name,
+        select_house_path(house),
+        method: :post,
+        class: "house-select-btn" %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>Você ainda não possui uma casa cadastrada.</p>
+
+  <%= link_to "Criar primeira casa", new_house_path, class: "btn-primary" %>
+<% end %>

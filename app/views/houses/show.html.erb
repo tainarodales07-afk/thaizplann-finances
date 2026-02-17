@@ -1,0 +1,204 @@
+<div class="house-container">
+  <!-- Header com menu hambúrguer e botão Criar Casa -->
+  <div class="house-header">
+    <div class="header-left">
+      <button class="hamburger-menu" onclick="toggleSidebar()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <h1><%= @house.name %></h1>
+    </div>
+    <%= link_to "+ Criar Casa", new_house_path, class: "btn-create-house" %>
+  </div>
+
+  <!-- Card: Informações da Casa -->
+  <div class="house-card">
+    <div class="card-header">
+      <h2>🏡 <%= @house.name %></h2>
+    </div>
+
+    <div class="card-body">
+      <!-- Membros da casa -->
+      <div class="house-members">
+        <h3>Moradores</h3>
+        <div class="members-list">
+          <% @house_members.each do |member| %>
+            <div class="member-avatar" title="<%= member.user.email %>">
+              <span class="avatar-initials">
+                <%= member.user.email.first.upcase %>
+              </span>
+              <span class="member-name"><%= member.user.email.split('@').first %></span>
+            </div>
+          <% end %>
+        </div>
+      </div>
+
+      <!-- Método de divisão -->
+      <div class="division-method">
+        <h3>Divisão das Contas</h3>
+        <% if @house_members.count == 1 %>
+          <p class="division-text">100% - Casa Individual</p>
+        <% elsif @house_members.all? { |m| m.percentage == @house_members.first.percentage } %>
+          <p class="division-text">Divisão Igualitária - <%= number_to_percentage(@house_members.first.percentage, precision: 0) %> cada</p>
+        <% else %>
+          <p class="division-text">Divisão Proporcional</p>
+          <ul class="percentage-list">
+            <% @house_members.each do |member| %>
+              <li>
+                <%= member.user.email.split('@').first %>: 
+                <%= number_to_percentage(member.percentage, precision: 0) %>
+              </li>
+            <% end %>
+          </ul>
+        <% end %>
+      </div>
+
+      <!-- Botão de Convite -->
+      <% if @house_members.count == 1 %>
+        <div class="invite-section">
+          <%= link_to invite_house_path(@house), class: "btn-invite" do %>
+            <span>🔗</span> Gerar Link de Convite
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <!-- Card: Contas da Casa -->
+  <div class="bills-card">
+    <div class="card-header">
+      <h2>📋 Contas Compartilhadas</h2>
+    </div>
+
+    <div class="card-body">
+      <% if @bills.any? %>
+        <div class="bills-list">
+          <% @bills.each do |bill| %>
+            <div class="bill-item">
+              <div class="bill-info">
+                <h4><%= bill.name %></h4>
+                <p class="bill-date">Vence: <%= bill.due_date.strftime("%d/%m/%Y") %></p>
+                <% if bill.shared && @house_members.count > 1 %>
+                  <span class="bill-badge shared">Dividida</span>
+                <% else %>
+                  <span class="bill-badge individual">Individual</span>
+                <% end %>
+              </div>
+              <div class="bill-amount">
+                <% if bill.shared && @house_members.count > 1 %>
+                  <span class="amount-label">Sua parte:</span>
+                  <span class="amount-value">
+                    R$ <%= number_with_precision(bill.amount_per_person, precision: 2, delimiter: '.', separator: ',') %>
+                  </span>
+                  <span class="amount-total">
+                    Total: R$ <%= number_with_precision(bill.total_amount, precision: 2, delimiter: '.', separator: ',') %>
+                  </span>
+                <% else %>
+                  <span class="amount-label">Valor total:</span>
+                  <span class="amount-value">
+                    R$ <%= number_with_precision(bill.total_amount, precision: 2, delimiter: '.', separator: ',') %>
+                  </span>
+                <% end %>
+              </div>
+              <div class="bill-actions">
+                <div class="bill-status <%= bill.paid? ? 'paid' : 'pending' %>">
+                  <%= bill.paid? ? '✓ Paga' : '⏱ Pendente' %>
+                </div>
+                <%= button_to "✕", house_bill_path(@house, bill), method: :delete, 
+                    class: "btn-delete-bill", 
+                    data: { confirm: "Tem certeza que deseja excluir esta conta?" } %>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      <% else %>
+        <p class="no-bills">Nenhuma conta cadastrada ainda.</p>
+      <% end %>
+
+      <!-- Botão Adicionar Nova Conta -->
+      <button class="btn-add-bill" onclick="openBillModal()">
+        <span class="plus-icon">+</span>
+        <span>Adicionar nova conta</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ADICIONAR CONTA -->
+<div id="billModal" class="modal">
+  <div class="modal-overlay" onclick="closeBillModal()"></div>
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>➕ Adicionar Nova Conta</h2>
+      <button class="modal-close" onclick="closeBillModal()">✕</button>
+    </div>
+
+    <%= form_with(model: [@house, @house.bills.build], local: true, class: "bill-form") do |form| %>
+      <div class="form-group">
+        <%= form.label :name, "Nome da Conta", class: "form-label" %>
+        <%= form.text_field :name, placeholder: "Ex: Aluguel, Internet, Luz...", class: "form-input", required: true %>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :total_amount, "Valor (R$)", class: "form-label" %>
+        <%= form.number_field :total_amount, step: 0.01, placeholder: "0,00", class: "form-input", required: true %>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :due_date, "Data de Vencimento", class: "form-label" %>
+        <%= form.date_field :due_date, class: "form-input", required: true %>
+      </div>
+
+      <!-- Toggle Switch para conta dividida -->
+      <div class="form-group-toggle">
+        <div class="toggle-label-group">
+          <%= form.label :shared, "Conta Dividida?", class: "form-label" %>
+          <span class="toggle-hint">
+            <% if @house_members.count > 1 %>
+              Dividir entre <%= @house_members.count %> pessoas
+            <% else %>
+              Você está sozinho nesta casa
+            <% end %>
+          </span>
+        </div>
+        
+        <% if @house_members.count > 1 %>
+          <label class="toggle-switch">
+            <%= form.check_box :shared, checked: true, class: "toggle-input" %>
+            <span class="toggle-slider"></span>
+          </label>
+        <% else %>
+          <label class="toggle-switch disabled" title="Adicione alguém à casa para dividir contas">
+            <%= form.check_box :shared, checked: false, disabled: true, class: "toggle-input" %>
+            <span class="toggle-slider"></span>
+          </label>
+        <% end %>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" onclick="closeBillModal()">Cancelar</button>
+        <%= form.submit "Adicionar Conta", class: "btn-submit" %>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<script>
+function openBillModal() {
+  document.getElementById('billModal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeBillModal() {
+  document.getElementById('billModal').classList.remove('active');
+  document.body.style.overflow = 'auto';
+}
+
+// Fechar modal com ESC
+document.addEventListener('keydown', function(event) {
+  if (event.key === 'Escape') {
+    closeBillModal();
+  }
+});
+</script>

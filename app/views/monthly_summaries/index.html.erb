@@ -1,0 +1,206 @@
+<div class="monthly-container">
+  <!-- Header -->
+  <div class="monthly-header">
+    <div class="header-left">
+      <button class="hamburger-menu" onclick="toggleSidebar()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <h1>Resumo Mensal</h1>
+    </div>
+  </div>
+
+  <!-- Seletor de Mês -->
+  <div class="month-selector">
+    <%= link_to "← Anterior", monthly_summaries_path(month: (@current_month - 1.month).strftime("%Y-%m-%d")), class: "month-nav-btn" %>
+    <h2><%= l(@current_month, format: "%B de %Y").capitalize %></h2>
+    <% if @current_month.beginning_of_month < Date.today.beginning_of_month %>
+      <%= link_to "Próximo →", monthly_summaries_path(month: (@current_month + 1.month).strftime("%Y-%m-%d")), class: "month-nav-btn" %>
+    <% else %>
+      <span class="month-nav-btn disabled">Próximo →</span>
+    <% end %>
+  </div>
+
+  <!-- Cards de Resumo -->
+  <div class="summary-cards">
+    <!-- Receitas -->
+    <div class="summary-card income">
+      <div class="card-icon">💰</div>
+      <div class="card-content">
+        <span class="card-label">Receitas</span>
+        <span class="card-value">R$ <%= number_with_precision(@total_income, precision: 2, delimiter: '.', separator: ',') %></span>
+        <span class="card-subtitle">Renda mensal</span>
+      </div>
+    </div>
+
+    <!-- Gastos -->
+    <div class="summary-card expenses">
+      <div class="card-icon">💸</div>
+      <div class="card-content">
+        <span class="card-label">Gastos</span>
+        <span class="card-value">R$ <%= number_with_precision(@total_expenses, precision: 2, delimiter: '.', separator: ',') %></span>
+        <span class="card-subtitle">Total do mês</span>
+      </div>
+    </div>
+
+    <!-- Saldo -->
+    <div class="summary-card balance <%= @balance >= 0 ? 'positive' : 'negative' %>">
+      <div class="card-icon"><%= @balance >= 0 ? '✅' : '⚠️' %></div>
+      <div class="card-content">
+        <span class="card-label">Saldo</span>
+        <span class="card-value">R$ <%= number_with_precision(@balance.abs, precision: 2, delimiter: '.', separator: ',') %></span>
+        <span class="card-subtitle">
+          <%= @balance >= 0 ? 'Positivo' : 'Negativo' %>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detalhamento de Gastos -->
+  <div class="breakdown-section">
+    <div class="breakdown-card">
+      <h3>📊 Detalhamento de Gastos</h3>
+      <div class="breakdown-items">
+        <div class="breakdown-item">
+          <div class="breakdown-info">
+            <span class="breakdown-icon">🏠</span>
+            <span class="breakdown-label">Contas da Casa</span>
+          </div>
+          <span class="breakdown-value">
+            R$ <%= number_with_precision(@house_bills_total, precision: 2, delimiter: '.', separator: ',') %>
+          </span>
+        </div>
+
+        <div class="breakdown-item">
+          <div class="breakdown-info">
+            <span class="breakdown-icon">💳</span>
+            <span class="breakdown-label">Gastos Semanais</span>
+          </div>
+          <span class="breakdown-value">
+            R$ <%= number_with_precision(@weekly_expenses_total, precision: 2, delimiter: '.', separator: ',') %>
+          </span>
+        </div>
+
+        <div class="breakdown-total">
+          <span class="breakdown-label-total">Total de Gastos</span>
+          <span class="breakdown-value-total">
+            R$ <%= number_with_precision(@total_expenses, precision: 2, delimiter: '.', separator: ',') %>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gastos por Categoria -->
+    <% if @expenses_by_category.any? %>
+      <div class="categories-breakdown-card">
+        <h3>🏷️ Gastos por Categoria</h3>
+        <div class="categories-list">
+          <% @expenses_by_category.each do |category, amount| %>
+            <div class="category-breakdown-item">
+              <div class="category-breakdown-info">
+                <span class="category-breakdown-emoji">
+                  <%= WeeklyExpense.new(category: category).category_emoji %>
+                </span>
+                <span class="category-breakdown-name"><%= category %></span>
+              </div>
+              <div class="category-breakdown-amount">
+                <span class="amount-value">
+                  R$ <%= number_with_precision(amount, precision: 2, delimiter: '.', separator: ',') %>
+                </span>
+                <span class="amount-percentage">
+                  <%= @weekly_expenses_total > 0 ? ((amount / @weekly_expenses_total) * 100).round : 0 %>%
+                </span>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <!-- Insights -->
+  <div class="insights-card">
+    <h3>💡 Insights de <%= l(@current_month, format: "%B").capitalize %></h3>
+    
+    <div class="insights-grid">
+      <!-- Economia -->
+      <div class="insight-item <%= @savings_percentage >= 20 ? 'positive' : @savings_percentage >= 10 ? 'warning' : 'negative' %>">
+        <div class="insight-icon">
+          <%= @savings_percentage >= 20 ? '🎉' : @savings_percentage >= 10 ? '👍' : '😰' %>
+        </div>
+        <div class="insight-content">
+          <h4>Taxa de Economia</h4>
+          <p>
+            Você <%= @savings_percentage >= 0 ? 'economizou' : 'gastou' %> 
+            <strong><%= @savings_percentage.abs %>%</strong> 
+            <%= @savings_percentage >= 0 ? 'da sua renda' : 'a mais que sua renda' %> este mês.
+          </p>
+          <% if @savings_percentage < 10 %>
+            <span class="insight-tip">💡 Tente economizar pelo menos 10% da sua renda mensal.</span>
+          <% end %>
+        </div>
+      </div>
+
+      <!-- Maior Categoria -->
+      <% if @biggest_category %>
+        <div class="insight-item">
+          <div class="insight-icon">
+            <%= WeeklyExpense.new(category: @biggest_category[0]).category_emoji %>
+          </div>
+          <div class="insight-content">
+            <h4>Maior Gasto</h4>
+            <p>
+              Você gastou mais com <strong><%= @biggest_category[0] %></strong> este mês:
+              <strong>R$ <%= number_with_precision(@biggest_category[1], precision: 2, delimiter: '.', separator: ',') %></strong>
+            </p>
+          </div>
+        </div>
+      <% end %>
+
+      <!-- Comparação com mês anterior -->
+      <% if @previous_month_expenses > 0 %>
+        <% comparison = @weekly_expenses_total - @previous_month_expenses %>
+        <% comparison_percentage = ((@weekly_expenses_total / @previous_month_expenses - 1) * 100).round %>
+        <div class="insight-item <%= comparison < 0 ? 'positive' : 'warning' %>">
+          <div class="insight-icon"><%= comparison < 0 ? '📉' : '📈' %></div>
+          <div class="insight-content">
+            <h4>Comparação com <%= l(@previous_month, format: "%B").capitalize %></h4>
+            <p>
+              Você gastou 
+              <strong>R$ <%= number_with_precision(comparison.abs, precision: 2, delimiter: '.', separator: ',') %></strong>
+              <%= comparison < 0 ? 'a menos' : 'a mais' %> 
+              (<%= comparison < 0 ? '' : '+' %><%= comparison_percentage %>%)
+            </p>
+          </div>
+        </div>
+      <% end %>
+
+      <!-- Sugestão -->
+      <% if @balance > 0 && @balance >= 100 %>
+        <div class="insight-item positive">
+          <div class="insight-icon">💰</div>
+          <div class="insight-content">
+            <h4>Economizou este mês!</h4>
+            <p>
+              Você tem <strong>R$ <%= number_with_precision(@balance, precision: 2, delimiter: '.', separator: ',') %></strong> sobrando.
+            </p>
+            <%= link_to "Adicionar a uma Meta", goals_path, class: "insight-action-btn" %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <!-- Aviso se não configurou renda -->
+  <% if @total_income.zero? %>
+    <div class="config-warning-monthly">
+      <div class="warning-icon">⚠️</div>
+      <div class="warning-content">
+        <h4>Configure sua Renda Mensal</h4>
+        <p>Para ter insights mais precisos e controlar melhor suas finanças, configure sua renda mensal.</p>
+        <%= link_to "Ir para Configurações", settings_path, class: "warning-btn" %>
+      </div>
+    </div>
+  <% end %>
+</div>

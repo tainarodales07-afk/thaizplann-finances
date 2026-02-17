@@ -1,0 +1,97 @@
+<aside id="sidebar" class="sidebar">
+  <div class="sidebar-header">
+    <div class="logo-container">
+      <span class="logo-icon">💰</span>
+      <div class="logo-text">
+        <strong>ThaizPlann</strong>
+        <span class="logo-subtitle">Finanças</span>
+      </div>
+    </div>
+    <button id="closeSidebar" class="close-button">✕</button>
+  </div>
+
+  <nav class="sidebar-menu">
+    <!-- Dashboard - PRIMEIRO -->
+    <div class="menu-item">
+      <%= link_to dashboard_path, class: "menu-link" do %>
+        <span class="menu-icon">🏠</span>
+        <span class="menu-text">Dashboard</span>
+      <% end %>
+    </div>
+
+    <!-- Casa Virtual - SÓ APARECE SE TIVER USUÁRIO LOGADO -->
+    <% if current_user.present? %>
+      <div class="menu-item">
+        <% if current_user.houses.any? %>
+          <!-- Se tem casas: mostra dropdown -->
+          <a href="#" class="menu-link" onclick="toggleCasaVirtual(event)">
+            <span class="menu-icon">🏡</span>
+            <span class="menu-text">Casa Virtual</span>
+            <span class="menu-arrow" id="arrow-casa-virtual">›</span>
+          </a>
+          
+          <ul class="submenu" id="submenu-casa-virtual">
+            <% current_user.houses.each do |house| %>
+              <li>
+                <%= link_to house_path(house), class: "submenu-link" do %>
+                  <span class="submenu-icon">🏠</span>
+                  <span><%= house.name %></span>
+                <% end %>
+              </li>
+            <% end %>
+          </ul>
+        <% else %>
+          <!-- Se não tem casas: link direto para criar -->
+          <%= link_to new_house_path, class: "menu-link" do %>
+            <span class="menu-icon">🏡</span>
+            <span class="menu-text">Casa Virtual</span>
+          <% end %>
+        <% end %>
+      </div>
+    <% end %>
+
+    <!-- Outros itens do menu -->
+    <div class="menu-item">
+       <%= link_to goals_path, class: "menu-link" do %>
+        <span class="menu-icon">🎯</span>
+        <span class="menu-text">Metas Financeiras</span>
+      <% end %>
+    </div>
+
+    <div class="menu-item">
+       <%= link_to wishlists_path, class: "menu-link" do %>
+        <span class="menu-icon">📋</span>
+        <span class="menu-text">Lista de Desejos</span>
+      <% end %>
+    </div>
+
+    <div class="menu-item">
+      <%= link_to weekly_expenses_path, class: "menu-link" do %>
+        <span class="menu-icon">📊</span>
+        <span class="menu-text">Controle Semanal</span>
+      <% end %>
+    </div>
+
+    <div class="menu-item">
+        <%= link_to monthly_summaries_path, class: "menu-link" do %>
+        <span class="menu-icon">📈</span>
+        <span class="menu-text">Resumo Mensal</span>
+      <% end %>
+    </div>
+
+    <div class="menu-item">
+        <%= link_to settings_path, class: "menu-link" do %>
+        <span class="menu-icon">⚙️</span>
+        <span class="menu-text">Configurações</span>
+      <% end %>
+    </div>
+  </nav>
+
+  <div class="sidebar-footer">
+    <% if current_user.present? %>
+      <%= button_to "Sair", logout_path, method: :delete, class: "btn-logout" %>
+    <% else %>
+      <%= link_to "Entrar", login_path, class: "btn-logout" %>
+    <% end %>
+  </div>
+</aside>

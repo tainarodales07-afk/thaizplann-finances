@@ -1,0 +1,160 @@
+<div class="weekly-container">
+  <!-- Header -->
+  <div class="weekly-header">
+    <div class="header-left">
+      <button class="hamburger-menu" onclick="toggleSidebar()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <h1>Controle Semanal</h1>
+    </div>
+    <%= link_to "+ Adicionar Gasto", new_weekly_expense_path, class: "btn-add-expense" %>
+  </div>
+
+  <!-- Card: Orçamento da Semana -->
+  <div class="budget-card">
+    <div class="week-info">
+      <h3>📅 Semana <%= @week_start.strftime("%d/%m") %> - <%= @week_end.strftime("%d/%m") %></h3>
+      <p class="week-subtitle">Semana <%= Date.today.cweek %> de <%= Date.today.year %></p>
+    </div>
+
+    <!-- Valores -->
+    <div class="budget-values">
+      <div class="budget-item">
+        <span class="budget-label">Orçamento Semanal</span>
+        <span class="budget-amount total">
+          R$ <%= number_with_precision(@budget_config.weekly_budget, precision: 2, delimiter: '.', separator: ',') %>
+        </span>
+      </div>
+
+      <div class="budget-item">
+        <span class="budget-label">Gasto até agora</span>
+        <span class="budget-amount spent">
+          R$ <%= number_with_precision(@budget_config.current_week_spent, precision: 2, delimiter: '.', separator: ',') %>
+        </span>
+      </div>
+
+      <div class="budget-item highlight">
+        <span class="budget-label">Restante da Semana</span>
+        <span class="budget-amount remaining <%= @budget_config.weekly_remaining < 0 ? 'negative' : '' %>">
+          R$ <%= number_with_precision(@budget_config.weekly_remaining.abs, precision: 2, delimiter: '.', separator: ',') %>
+          <% if @budget_config.weekly_remaining < 0 %>
+            <span class="over-budget">😰 Acima do orçamento!</span>
+          <% end %>
+        </span>
+      </div>
+    </div>
+
+    <!-- Barra de Progresso -->
+    <div class="progress-section">
+      <div class="progress-bar-container">
+        <div class="progress-bar <%= @budget_config.weekly_percentage > 100 ? 'over-budget' : '' %>" 
+             style="width: <%= [@budget_config.weekly_percentage, 100].min %>%;">
+        </div>
+      </div>
+      <div class="progress-info">
+        <span class="progress-percentage"><%= @budget_config.weekly_percentage %>%</span>
+        <span class="progress-label">
+          <% if @budget_config.weekly_percentage <= 50 %>
+            🟢 Tudo certo!
+          <% elsif @budget_config.weekly_percentage <= 80 %>
+            🟡 Atenção ao limite
+          <% elsif @budget_config.weekly_percentage <= 100 %>
+            🟠 Próximo do limite
+          <% else %>
+            🔴 Orçamento estourado
+          <% end %>
+        </span>
+      </div>
+    </div>
+
+    <!-- Aviso se não configurou renda -->
+    <% if @budget_config.monthly_income.zero? %>
+      <div class="config-warning">
+        ⚠️ Você ainda não configurou sua renda mensal. 
+        <%= link_to "Configurar agora", "#", class: "config-link" %>
+      </div>
+    <% end %>
+  </div>
+
+  <!-- Gastos por Categoria -->
+  <% if @expenses_by_category.any? %>
+    <div class="categories-card">
+      <h3>📊 Gastos por Categoria</h3>
+      <div class="categories-grid">
+        <% @expenses_by_category.each do |category, total| %>
+          <div class="category-item">
+            <div class="category-header">
+              <span class="category-emoji">
+                <%= WeeklyExpense.new(category: category).category_emoji %>
+              </span>
+              <span class="category-name"><%= category %></span>
+            </div>
+            <span class="category-amount">
+              R$ <%= number_with_precision(total, precision: 2, delimiter: '.', separator: ',') %>
+            </span>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+
+  <!-- Lista de Gastos -->
+  <div class="expenses-card">
+    <h3>💸 Gastos Registrados</h3>
+    
+    <% if @current_week_expenses.any? %>
+      <div class="expenses-list">
+        <% @current_week_expenses.each do |expense| %>
+          <div class="expense-item">
+            <div class="expense-info">
+              <div class="expense-header">
+                <span class="expense-emoji"><%= expense.category_emoji %></span>
+                <div class="expense-details">
+                  <h4><%= expense.description %></h4>
+                  <p class="expense-meta">
+                    <%= expense.category %> • <%= expense.spent_at.strftime("%d/%m/%Y") %>
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="expense-actions">
+              <span class="expense-amount">
+                R$ <%= number_with_precision(expense.amount, precision: 2, delimiter: '.', separator: ',') %>
+              </span>
+              <%= button_to "🗑️", weekly_expense_path(expense), 
+                  method: :delete, 
+                  class: "btn-delete-expense",
+                  data: { confirm: "Excluir este gasto?" } %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="empty-expenses">
+        <div class="empty-icon">📝</div>
+        <h3>Nenhum gasto registrado esta semana</h3>
+        <p>Comece a registrar seus gastos para ter controle do seu orçamento semanal!</p>
+        <%= link_to "Adicionar Primeiro Gasto", new_weekly_expense_path, class: "btn-primary-medium" %>
+      </div>
+    <% end %>
+  </div>
+
+  <!-- Dica da Semana -->
+  <div class="tip-card">
+    <div class="tip-icon">💡</div>
+    <div class="tip-content">
+      <h4>Dica da Semana</h4>
+      <p>
+        <% if @budget_config.weekly_remaining > 0 %>
+          Você está indo bem! Continue acompanhando seus gastos diariamente para não ter surpresas.
+        <% elsif @budget_config.weekly_remaining == 0 %>
+          Você atingiu exatamente seu orçamento semanal. Cuidado para não ultrapassar!
+        <% else %>
+          Você ultrapassou o orçamento desta semana. Tente reduzir gastos extras nos próximos dias.
+        <% end %>
+      </p>
+    </div>
+  </div>
+</div>

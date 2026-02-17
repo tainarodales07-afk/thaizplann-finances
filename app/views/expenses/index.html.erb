@@ -1,0 +1,43 @@
+<h1>Despesas</h1>
+<p>
+  <strong>Total de despesas:</strong>
+  <%= number_to_currency(@total_amount) %>
+</p>
+
+<h2>Total por categoria</h2>
+
+<ul>
+  <% @total_by_category.each do |category, total| %>
+    <li>
+      <strong><%= category %>:</strong>
+      <%= number_to_currency(total) %>
+    </li>
+  <% end %>
+</ul>
+
+
+<p>
+  <%= link_to "Nova despesa", new_expense_path %>
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Data</th>
+      <th>Categoria</th>
+      <th>Descrição</th>
+      <th>Valor</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @expenses.each do |expense| %>
+      <tr>
+        <td><%= expense.spent_on %></td>
+        <td><%= expense.category.name %></td>
+        <td><%= expense.description %></td>
+        <td><%= number_to_currency(expense.amount) %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

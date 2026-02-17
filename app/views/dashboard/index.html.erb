@@ -1,0 +1,298 @@
+<div class="dashboard-container">
+  <!-- Header -->
+  <div class="dashboard-header">
+    <div class="header-left">
+      <button class="hamburger-menu" onclick="toggleSidebar()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div>
+        <h1>Olá, <%= @user.name.present? ? @user.name.split.first : @user.email.split('@').first %>! 👋</h1>
+        <p class="header-subtitle">Aqui está um resumo das suas finanças</p>
+      </div>
+    </div>
+    <div class="header-date">
+      <%= l(Date.today, format: "%d de %B de %Y").capitalize %>
+    </div>
+  </div>
+
+  <!-- Cards Principais -->
+  <div class="main-cards">
+    <!-- Saldo Mensal -->
+    <div class="main-card balance <%= @balance >= 0 ? 'positive' : 'negative' %>">
+      <div class="card-header">
+        <span class="card-icon"><%= @balance >= 0 ? '💰' : '⚠️' %></span>
+        <span class="card-title">Saldo do Mês</span>
+      </div>
+      <div class="card-value">
+        R$ <%= number_with_precision(@balance.abs, precision: 2, delimiter: '.', separator: ',') %>
+      </div>
+      <div class="card-footer">
+        <span><%= @balance >= 0 ? 'Você está economizando!' : 'Atenção aos gastos' %></span>
+      </div>
+    </div>
+
+    <!-- Orçamento Semanal -->
+    <div class="main-card weekly">
+      <div class="card-header">
+        <span class="card-icon">📅</span>
+        <span class="card-title">Esta Semana</span>
+      </div>
+      <div class="card-progress">
+        <div class="progress-bar-container">
+          <div class="progress-bar <%= @weekly_percentage > 100 ? 'over' : '' %>" 
+               style="width: <%= [@weekly_percentage, 100].min %>%;"></div>
+        </div>
+        <span class="progress-text"><%= @weekly_percentage %>% gasto</span>
+      </div>
+      <div class="card-footer">
+        <span>Restam R$ <%= number_with_precision(@weekly_remaining.abs, precision: 2, delimiter: '.', separator: ',') %></span>
+      </div>
+    </div>
+
+    <!-- Metas -->
+    <div class="main-card goals">
+      <div class="card-header">
+        <span class="card-icon">🎯</span>
+        <span class="card-title">Metas Ativas</span>
+      </div>
+      <div class="card-value">
+        <%= @goals.count %> <%= @goals.count == 1 ? 'meta' : 'metas' %>
+      </div>
+      <div class="card-footer">
+        <span><%= @goals_completed %> concluídas</span>
+      </div>
+    </div>
+
+    <!-- Casa Virtual -->
+    <div class="main-card house">
+      <div class="card-header">
+        <span class="card-icon">🏡</span>
+        <span class="card-title">Casa Virtual</span>
+      </div>
+      <div class="card-value">
+        <%= @houses.count %> <%= @houses.count == 1 ? 'casa' : 'casas' %>
+      </div>
+      <div class="card-footer">
+        <span><%= Bill.joins(:house).where(houses: { id: @houses.pluck(:id) }, status: 'pending').count %> contas pendentes</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Duas Colunas -->
+  <div class="dashboard-grid">
+    <!-- Coluna Esquerda -->
+    <div class="dashboard-column">
+      
+      <!-- Resumo Mensal -->
+      <div class="dashboard-card">
+        <div class="card-header-section">
+          <h3>📊 Resumo de <%= l(@current_month, format: "%B").capitalize %></h3>
+          <%= link_to "Ver detalhes →", monthly_summaries_path, class: "card-link" %>
+        </div>
+        
+        <div class="summary-items">
+          <div class="summary-item income">
+            <span class="summary-label">Receitas</span>
+            <span class="summary-value">R$ <%= number_with_precision(@monthly_income, precision: 2, delimiter: '.', separator: ',') %></span>
+          </div>
+          
+          <div class="summary-item expenses">
+            <span class="summary-label">Gastos</span>
+            <span class="summary-value">R$ <%= number_with_precision(@total_expenses, precision: 2, delimiter: '.', separator: ',') %></span>
+          </div>
+          
+          <div class="summary-divider"></div>
+          
+          <div class="summary-item balance <%= @balance >= 0 ? 'positive' : 'negative' %>">
+            <span class="summary-label">Saldo</span>
+            <span class="summary-value">R$ <%= number_with_precision(@balance.abs, precision: 2, delimiter: '.', separator: ',') %></span>
+          </div>
+        </div>
+
+        <% if @savings_percentage > 0 %>
+          <div class="savings-badge">
+            🎉 Você economizou <%= @savings_percentage %>% este mês!
+          </div>
+        <% end %>
+      </div>
+
+      <!-- Gastos Recentes -->
+      <div class="dashboard-card">
+        <div class="card-header-section">
+          <h3>💸 Gastos Recentes</h3>
+          <%= link_to "Ver todos →", weekly_expenses_path, class: "card-link" %>
+        </div>
+
+        <% if @recent_expenses.any? %>
+          <div class="expenses-list-dashboard">
+            <% @recent_expenses.each do |expense| %>
+              <div class="expense-item-dashboard">
+                <div class="expense-info-dashboard">
+                  <span class="expense-emoji-dashboard"><%= expense.category_emoji %></span>
+                  <div class="expense-details-dashboard">
+                    <strong><%= expense.description %></strong>
+                    <span class="expense-meta-dashboard">
+                      <%= expense.category %> • <%= expense.spent_at.strftime("%d/%m") %>
+                    </span>
+                  </div>
+                </div>
+                <span class="expense-amount-dashboard">
+                  R$ <%= number_with_precision(expense.amount, precision: 2, delimiter: '.', separator: ',') %>
+                </span>
+              </div>
+            <% end %>
+          </div>
+        <% else %>
+          <div class="empty-state-small">
+            <p>Nenhum gasto registrado ainda.</p>
+            <%= link_to "Adicionar gasto", new_weekly_expense_path, class: "btn-small" %>
+          </div>
+        <% end %>
+      </div>
+
+      <!-- Contas Pendentes -->
+      <% if @pending_bills.any? %>
+        <div class="dashboard-card">
+          <div class="card-header-section">
+            <h3>📋 Contas a Vencer</h3>
+            <%= link_to "Ver todas →", houses_path, class: "card-link" %>
+          </div>
+
+          <div class="bills-list-dashboard">
+            <% @pending_bills.each do |bill| %>
+              <div class="bill-item-dashboard">
+                <div class="bill-info-dashboard">
+                  <strong><%= bill.name %></strong>
+                  <span class="bill-date-dashboard">
+                    Vence em <%= bill.due_date.strftime("%d/%m/%Y") %>
+                  </span>
+                </div>
+                <span class="bill-amount-dashboard">
+                  R$ <%= number_with_precision(bill.total_amount, precision: 2, delimiter: '.', separator: ',') %>
+                </span>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+
+    <!-- Coluna Direita -->
+    <div class="dashboard-column">
+      
+      <!-- Metas em Progresso -->
+      <div class="dashboard-card">
+        <div class="card-header-section">
+          <h3>🎯 Metas em Progresso</h3>
+          <%= link_to "Ver todas →", goals_path, class: "card-link" %>
+        </div>
+
+        <% if @goals.any? %>
+          <div class="goals-list-dashboard">
+            <% @goals.each do |goal| %>
+              <div class="goal-item-dashboard">
+                <div class="goal-header-dashboard">
+                  <strong><%= goal.name %></strong>
+                  <span class="goal-percentage-dashboard"><%= goal.percentage %>%</span>
+                </div>
+                <div class="goal-progress-dashboard">
+                  <div class="goal-progress-bar-container">
+                    <div class="goal-progress-bar" 
+                         style="width: <%= goal.percentage %>%; background-color: <%= goal.progress_color %>;"></div>
+                  </div>
+                </div>
+                <div class="goal-values-dashboard">
+                  <span>R$ <%= number_with_precision(goal.current_amount, precision: 2, delimiter: '.', separator: ',') %></span>
+                  <span class="goal-target">de R$ <%= number_with_precision(goal.target_amount, precision: 2, delimiter: '.', separator: ',') %></span>
+                </div>
+              </div>
+            <% end %>
+          </div>
+        <% else %>
+          <div class="empty-state-small">
+            <p>Você ainda não tem metas.</p>
+            <%= link_to "Criar meta", new_goal_path, class: "btn-small" %>
+          </div>
+        <% end %>
+      </div>
+
+      <!-- Lista de Desejos -->
+      <div class="dashboard-card">
+        <div class="card-header-section">
+          <h3>💖 Lista de Desejos</h3>
+          <%= link_to "Ver todos →", wishlists_path, class: "card-link" %>
+        </div>
+
+        <% if @wishlists.any? %>
+          <div class="wishlists-dashboard">
+            <% @wishlists.each do |item| %>
+              <div class="wishlist-item-dashboard">
+                <div class="wishlist-info-dashboard">
+                  <span class="wishlist-emoji-dashboard"><%= item.emoji %></span>
+                  <div>
+                    <strong><%= item.name %></strong>
+                    <span class="wishlist-priority-dashboard <%= item.priority %>">
+                      <%= item.priority_badge[:text] %>
+                    </span>
+                  </div>
+                </div>
+                <span class="wishlist-amount-dashboard">
+                  R$ <%= number_with_precision(item.amount, precision: 2, delimiter: '.', separator: ',') %>
+                </span>
+              </div>
+            <% end %>
+          </div>
+        <% else %>
+          <div class="empty-state-small">
+            <p>Sua lista de desejos está vazia.</p>
+            <%= link_to "Adicionar item", new_wishlist_path, class: "btn-small" %>
+          </div>
+        <% end %>
+      </div>
+
+      <!-- Insights -->
+      <% if @top_category %>
+        <div class="dashboard-card insight-card">
+          <h3>💡 Insight do Mês</h3>
+          <div class="insight-content-dashboard">
+            <span class="insight-emoji">
+              <%= WeeklyExpense.new(category: @top_category[0]).category_emoji %>
+            </span>
+            <p>
+              Você gastou mais com <strong><%= @top_category[0] %></strong> este mês: 
+              <strong>R$ <%= number_with_precision(@top_category[1], precision: 2, delimiter: '.', separator: ',') %></strong>
+            </p>
+          </div>
+        </div>
+      <% end %>
+
+      <!-- Quick Actions -->
+      <div class="dashboard-card quick-actions">
+        <h3>⚡ Ações Rápidas</h3>
+        <div class="actions-grid">
+          <%= link_to new_weekly_expense_path, class: "action-btn" do %>
+            <span class="action-icon">💸</span>
+            <span>Adicionar Gasto</span>
+          <% end %>
+          
+          <%= link_to new_goal_path, class: "action-btn" do %>
+            <span class="action-icon">🎯</span>
+            <span>Nova Meta</span>
+          <% end %>
+          
+          <%= link_to new_wishlist_path, class: "action-btn" do %>
+            <span class="action-icon">💖</span>
+            <span>Adicionar Desejo</span>
+          <% end %>
+          
+          <%= link_to settings_path, class: "action-btn" do %>
+            <span class="action-icon">⚙️</span>
+            <span>Configurações</span>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

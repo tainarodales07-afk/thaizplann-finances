@@ -1,0 +1,16 @@
+<h1>Organize sua vida financeira</h1>
+
+<p>
+  Você se sente perdido ao organizar suas finanças?
+</p>
+
+<p>
+  Tem a sensação de que o dinheiro acaba antes do mês terminar?
+</p>
+
+<p>
+  Nós podemos te ajudar a organizar seus gastos, objetivos e finanças
+  de forma simples e intuitiva.
+</p>
+
+<%= link_to "Quero melhorar minhas finanças", new_user_path %>

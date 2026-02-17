@@ -1,0 +1,248 @@
+<div class="settings-container">
+  <!-- Header -->
+  <div class="settings-header">
+    <div class="header-left">
+      <button class="hamburger-menu" onclick="toggleSidebar()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <h1>Configurações</h1>
+    </div>
+  </div>
+
+  <!-- Alertas -->
+  <% if flash[:notice] %>
+    <div class="alert-success">
+      <%= flash[:notice] %>
+    </div>
+  <% end %>
+
+  <% if flash[:alert] %>
+    <div class="alert-error">
+      <%= flash[:alert] %>
+    </div>
+  <% end %>
+
+  <!-- Perfil -->
+  <div class="settings-section">
+    <div class="section-header">
+      <h2>👤 Perfil</h2>
+      <button class="btn-edit" onclick="toggleEdit('profile')">Editar</button>
+    </div>
+
+    <div class="profile-info" id="profile-view">
+      <div class="profile-avatar">
+        <div class="avatar-circle">
+          <%= @user.email.first.upcase %>
+        </div>
+      </div>
+      <div class="profile-details">
+        <div class="detail-item">
+          <span class="detail-label">Nome</span>
+          <span class="detail-value"><%= @user.name.present? ? @user.name : "Não informado" %></span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Email</span>
+          <span class="detail-value"><%= @user.email %></span>
+        </div>
+      </div>
+    </div>
+
+    <%= form_with model: @user, url: update_profile_settings_path, method: :patch, local: true, id: "profile-edit", class: "edit-form hidden" do |form| %>
+      <div class="form-group">
+        <%= form.label :name, "Nome Completo", class: "form-label" %>
+        <%= form.text_field :name, class: "form-input", placeholder: "Seu nome" %>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :email, "Email", class: "form-label" %>
+        <%= form.email_field :email, class: "form-input", required: true %>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn-cancel" onclick="toggleEdit('profile')">Cancelar</button>
+        <%= form.submit "Salvar Alterações", class: "btn-submit" %>
+      </div>
+    <% end %>
+  </div>
+
+  <!-- Configurações Financeiras -->
+  <div class="settings-section">
+    <div class="section-header">
+      <h2>💰 Configurações Financeiras</h2>
+      <button class="btn-edit" onclick="toggleEdit('budget')">
+        <%= @budget_config.monthly_income.zero? ? "Configurar" : "Editar" %>
+      </button>
+    </div>
+
+    <div class="budget-info" id="budget-view">
+      <div class="detail-item">
+        <span class="detail-label">Renda Mensal Líquida</span>
+        <span class="detail-value highlight">
+          R$ <%= number_with_precision(@budget_config.monthly_income, precision: 2, delimiter: '.', separator: ',') %>
+        </span>
+      </div>
+      <div class="detail-item">
+        <span class="detail-label">Dia do Pagamento</span>
+        <span class="detail-value">Todo dia <%= @budget_config.payment_day %></span>
+      </div>
+
+      <% if @budget_config.monthly_income.zero? %>
+        <div class="config-hint">
+          ℹ️ Configure sua renda mensal para ter controle preciso do seu orçamento semanal.
+        </div>
+      <% end %>
+    </div>
+
+    <%= form_with model: @budget_config, url: update_budget_settings_path, method: :patch, local: true, id: "budget-edit", class: "edit-form hidden" do |form| %>
+      <div class="form-group">
+        <%= form.label :monthly_income, "Renda Mensal Líquida (R$)", class: "form-label" %>
+        <%= form.number_field :monthly_income, step: 0.01, class: "form-input", required: true, placeholder: "3000.00" %>
+        <span class="form-hint">💡 Informe o valor que você recebe mensalmente após descontos.</span>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :payment_day, "Dia do Pagamento", class: "form-label" %>
+        <%= form.number_field :payment_day, min: 1, max: 31, class: "form-input", required: true %>
+        <span class="form-hint">📅 Dia do mês em que você recebe seu salário (1-31).</span>
+      </div>
+
+      <div class="budget-example">
+        <strong>Como funciona:</strong>
+        <p>Com base na sua renda, o sistema calcula automaticamente quanto você pode gastar por semana, descontando suas contas fixas e reserva para metas.</p>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn-cancel" onclick="toggleEdit('budget')">Cancelar</button>
+        <%= form.submit "Salvar Configurações", class: "btn-submit" %>
+      </div>
+    <% end %>
+  </div>
+
+  <!-- Notificações -->
+  <div class="settings-section">
+    <div class="section-header">
+      <h2>🔔 Notificações</h2>
+    </div>
+
+    <div class="notifications-list">
+      <div class="notification-item">
+        <div class="notification-info">
+          <h4>Lembrete de gastos</h4>
+          <p>Receba notificações diárias sobre seus gastos</p>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox" checked>
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="notification-item">
+        <div class="notification-info">
+          <h4>Contas a vencer</h4>
+          <p>Alertas 3 dias antes do vencimento</p>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox" checked>
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="notification-item">
+        <div class="notification-info">
+          <h4>Progresso das metas</h4>
+          <p>Atualizações semanais sobre suas metas</p>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="notification-item">
+        <div class="notification-info">
+          <h4>Casa Virtual</h4>
+          <p>Notificações sobre a casa compartilhada</p>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox" checked>
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="notifications-note">
+      ℹ️ As notificações estarão disponíveis quando o app for instalado no seu dispositivo.
+    </div>
+  </div>
+
+  <!-- Segurança -->
+  <div class="settings-section">
+    <div class="section-header">
+      <h2>🔒 Segurança</h2>
+      <button class="btn-edit" onclick="toggleEdit('password')">Alterar Senha</button>
+    </div>
+
+    <div class="password-info" id="password-view">
+      <div class="detail-item">
+        <span class="detail-label">Senha</span>
+        <span class="detail-value">••••••••</span>
+      </div>
+    </div>
+
+    <%= form_with url: update_password_settings_path, method: :patch, local: true, id: "password-edit", class: "edit-form hidden" do %>
+      <div class="form-group">
+        <%= label_tag :current_password, "Senha Atual", class: "form-label" %>
+        <%= password_field_tag :current_password, nil, class: "form-input", required: true %>
+      </div>
+
+      <div class="form-group">
+        <%= label_tag :new_password, "Nova Senha", class: "form-label" %>
+        <%= password_field_tag :new_password, nil, class: "form-input", required: true, minlength: 6 %>
+        <span class="form-hint">🔐 Mínimo de 6 caracteres.</span>
+      </div>
+
+      <div class="form-group">
+        <%= label_tag :password_confirmation, "Confirmar Nova Senha", class: "form-label" %>
+        <%= password_field_tag :password_confirmation, nil, class: "form-input", required: true %>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn-cancel" onclick="toggleEdit('password')">Cancelar</button>
+        <%= submit_tag "Alterar Senha", class: "btn-submit" %>
+      </div>
+    <% end %>
+  </div>
+
+  <!-- Conta -->
+  <div class="settings-section danger-section">
+    <div class="section-header">
+      <h2>⚠️ Conta</h2>
+    </div>
+
+    <div class="danger-zone">
+      <div class="danger-info">
+        <h4>Excluir Conta</h4>
+        <p>Uma vez excluída, todos os seus dados serão permanentemente apagados. Esta ação não pode ser desfeita.</p>
+      </div>
+      <%= button_to "Excluir Minha Conta", 
+          destroy_account_settings_path, 
+          method: :delete, 
+          class: "btn-danger",
+          data: { confirm: "⚠️ TEM CERTEZA?\n\nTodos os seus dados serão PERMANENTEMENTE EXCLUÍDOS:\n• Casas Virtuais\n• Metas Financeiras\n• Lista de Desejos\n• Controle Semanal\n• Resumos Mensais\n\nEsta ação NÃO PODE SER DESFEITA!\n\nDigite SIM para confirmar:" } %>
+    </div>
+  </div>
+</div>
+
+<script>
+function toggleEdit(section) {
+  const viewElement = document.getElementById(section + '-view');
+  const editElement = document.getElementById(section + '-edit');
+  
+  if (viewElement && editElement) {
+    viewElement.classList.toggle('hidden');
+    editElement.classList.toggle('hidden');
+  }
+}
+</script>

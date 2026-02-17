@@ -1,0 +1,42 @@
+<!-- Botão hambúrguer no topo -->
+<button class="hamburger-menu-fixed" onclick="toggleSidebar()">
+  <span></span>
+  <span></span>
+  <span></span>
+</button>
+
+<div class="invite-container">
+  <div class="invite-card">
+    <div class="invite-icon">🔗</div>
+    
+    <h1>Convide alguém para sua Casa Virtual</h1>
+    
+    <p class="invite-subtitle">
+      Compartilhe este link para que outra pessoa possa acessar e dividir as contas com você.
+    </p>
+
+    <div class="invite-link-box">
+      <input type="text" 
+             value="<%= @invite_url %>" 
+             id="inviteLink" 
+             readonly 
+             class="invite-link-input">
+      <button onclick="copyInviteLink()" class="btn-copy">
+        📋 Copiar
+      </button>
+    </div>
+
+    <div class="invite-actions">
+      <%= link_to "← Voltar para a Casa", @house, class: "btn-secondary" %>
+    </div>
+  </div>
+</div>
+
+<script>
+function copyInviteLink() {
+  const input = document.getElementById('inviteLink');
+  input.select();
+  document.execCommand('copy');
+  alert('Link copiado! Compartilhe com quem você quer dividir as contas.');
+}
+</script>

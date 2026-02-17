@@ -1,0 +1,148 @@
+<div class="goals-container">
+  <!-- Header -->
+  <div class="goals-header">
+    <div class="header-left">
+      <button class="hamburger-menu" onclick="toggleSidebar()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <h1>Metas Financeiras</h1>
+    </div>
+    <%= link_to "+ Nova Meta", new_goal_path, class: "btn-create-goal" %>
+  </div>
+
+  <!-- Lista de Metas -->
+  <div class="goals-grid">
+    <% if @goals.any? %>
+      <% @goals.each do |goal| %>
+        <div class="goal-card <%= 'completed' if goal.completed? %>">
+          <!-- Header do Card -->
+          <div class="goal-card-header">
+            <div class="goal-title-row">
+              <span class="goal-icon">
+                <%= goal.completed? ? '🎉' : '🎯' %>
+              </span>
+              <h3><%= goal.name %></h3>
+            </div>
+            <span class="goal-priority <%= goal.priority %>">
+              <%= goal.priority.capitalize %>
+            </span>
+          </div>
+
+          <!-- Valores -->
+          <div class="goal-values">
+            <div class="current-value">
+              <span class="value-label">Economizado</span>
+              <span class="value-amount">R$ <%= number_with_precision(goal.current_amount, precision: 2, delimiter: '.', separator: ',') %></span>
+            </div>
+            <div class="target-value">
+              <span class="value-label">Meta</span>
+              <span class="value-amount">R$ <%= number_with_precision(goal.target_amount, precision: 2, delimiter: '.', separator: ',') %></span>
+            </div>
+          </div>
+
+          <!-- Barra de Progresso -->
+          <div class="progress-section">
+            <div class="progress-bar-container">
+              <div class="progress-bar" style="width: <%= goal.percentage %>%; background-color: <%= goal.progress_color %>;"></div>
+            </div>
+            <span class="progress-percentage"><%= goal.percentage %>%</span>
+          </div>
+
+          <!-- Prazo -->
+          <% if goal.deadline.present? %>
+            <div class="goal-deadline <%= 'overdue' if goal.overdue? %>">
+              <span class="deadline-icon">📅</span>
+              <span>
+                <%= goal.overdue? ? 'Atrasada:' : 'Prazo:' %>
+                <%= goal.deadline.strftime("%d/%m/%Y") %>
+              </span>
+            </div>
+          <% end %>
+
+          <!-- Ações -->
+          <div class="goal-actions">
+            <% unless goal.completed? %>
+              <button class="btn-add-value" onclick="openAddValueModal(<%= goal.id %>, '<%= goal.name %>')">
+                💰 Adicionar Valor
+              </button>
+            <% else %>
+              <div class="completed-badge">
+                ✓ Meta Atingida!
+              </div>
+            <% end %>
+            
+            <div class="goal-action-buttons">
+              <%= link_to "✏️", edit_goal_path(goal), class: "btn-icon", title: "Editar" %>
+              <%= button_to "🗑️", goal_path(goal), method: :delete, 
+                  class: "btn-icon delete", 
+                  title: "Excluir",
+                  data: { confirm: "Tem certeza que deseja excluir esta meta?" } %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    <% else %>
+      <!-- Estado vazio -->
+      <div class="empty-state">
+        <div class="empty-icon">🎯</div>
+        <h2>Nenhuma meta criada ainda</h2>
+        <p>Comece definindo suas metas financeiras e acompanhe seu progresso!</p>
+        <%= link_to "Criar Primeira Meta", new_goal_path, class: "btn-primary-large" %>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<!-- MODAL ADICIONAR VALOR -->
+<div id="addValueModal" class="modal">
+  <div class="modal-overlay" onclick="closeAddValueModal()"></div>
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>💰 Adicionar Valor</h2>
+      <button class="modal-close" onclick="closeAddValueModal()">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <p class="modal-goal-name" id="modalGoalName"></p>
+      
+      <%= form_with url: "#", method: :post, id: "addValueForm", class: "add-value-form" do |form| %>
+        <div class="form-group">
+          <%= label_tag :amount, "Valor a adicionar (R$)", class: "form-label" %>
+          <%= number_field_tag :amount, nil, step: 0.01, placeholder: "0,00", class: "form-input", required: true, autofocus: true %>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel" onclick="closeAddValueModal()">Cancelar</button>
+          <%= submit_tag "Adicionar", class: "btn-submit" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<script>
+let currentGoalId = null;
+
+function openAddValueModal(goalId, goalName) {
+  currentGoalId = goalId;
+  document.getElementById('modalGoalName').textContent = goalName;
+  document.getElementById('addValueForm').action = '/goals/' + goalId + '/add_amount';
+  document.getElementById('addValueModal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeAddValueModal() {
+  document.getElementById('addValueModal').classList.remove('active');
+  document.body.style.overflow = 'auto';
+  currentGoalId = null;
+}
+
+// Fechar modal com ESC
+document.addEventListener('keydown', function(event) {
+  if (event.key === 'Escape') {
+    closeAddValueModal();
+  }
+});
+</script>

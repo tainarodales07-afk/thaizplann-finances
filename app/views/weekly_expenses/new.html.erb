@@ -1,0 +1,72 @@
+<div class="expense-form-container">
+  <div class="expense-form-card">
+    <div class="form-header">
+      <button class="back-button" onclick="window.location.href='<%= weekly_expenses_path %>'">
+        ← Voltar
+      </button>
+      <h1>💸 Adicionar Gasto</h1>
+    </div>
+
+    <% if @expense.errors.any? %>
+      <div class="alert-error">
+        <strong>Erro ao adicionar gasto:</strong>
+        <ul>
+          <% @expense.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <%= form_with(model: @expense, url: weekly_expenses_path, local: true, class: "expense-form") do |form| %>
+      <div class="form-group">
+        <%= form.label :description, "Descrição", class: "form-label" %>
+        <%= form.text_field :description, 
+            placeholder: "Ex: Almoço, Uber, Cafézinho...", 
+            class: "form-input", 
+            required: true, 
+            autofocus: true %>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <%= form.label :amount, "Valor (R$)", class: "form-label" %>
+          <%= form.number_field :amount, 
+              step: 0.01, 
+              placeholder: "0,00", 
+              class: "form-input", 
+              required: true %>
+        </div>
+
+        <div class="form-group">
+          <%= form.label :spent_at, "Data", class: "form-label" %>
+          <%= form.date_field :spent_at, 
+              class: "form-input", 
+              required: true %>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :category, "Categoria", class: "form-label" %>
+        <div class="category-grid">
+          <% WeeklyExpense::CATEGORIES.each do |cat| %>
+            <label class="category-option">
+              <%= form.radio_button :category, cat, required: true %>
+              <span class="category-button">
+                <span class="category-emoji-large">
+                  <%= WeeklyExpense.new(category: cat).category_emoji %>
+                </span>
+                <span class="category-name-large"><%= cat %></span>
+              </span>
+            </label>
+          <% end %>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <%= link_to "Cancelar", weekly_expenses_path, class: "btn-cancel" %>
+        <%= form.submit "Adicionar Gasto", class: "btn-submit" %>
+      </div>
+    <% end %>
+  </div>
+</div>

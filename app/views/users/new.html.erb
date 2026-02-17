@@ -1,0 +1,39 @@
+<div class="page-center">
+  <div class="card">
+    <div class="brand">ThaizPlann Finanças</div>
+    <div class="subtitle">Criar sua conta</div>
+
+    <% if flash[:alert] %>
+      <div class="alert-error">
+        <%= flash[:alert] %>
+      </div>
+    <% end %>
+
+    <%= form_with model: @user, url: users_path, local: true do |f| %>
+
+      <%= f.email_field :email,
+            placeholder: "Seu e-mail",
+            class: "input",
+            required: true,
+            autofocus: true %>
+
+      <%= f.password_field :password,
+            placeholder: "Sua senha (mínimo 6 caracteres)",
+            class: "input",
+            required: true %>
+
+      <%= f.password_field :password_confirmation,
+            placeholder: "Confirme sua senha",
+            class: "input",
+            required: true %>
+
+      <%= f.submit "Criar Conta", class: "btn-primary" %>
+
+    <% end %>
+
+    <div class="link">
+      Já tem conta?
+      <%= link_to "Fazer login", login_path %>
+    </div>
+  </div>
+</div>

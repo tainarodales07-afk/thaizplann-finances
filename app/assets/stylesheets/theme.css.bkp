@@ -1,0 +1,320 @@
+/* ===== PALETA DE CORES ===== */
+
+:root {
+  --verde-escuro: #3d5a3d;
+  --verde-medio: #5a7d5a;
+  --verde-claro: #8fbc8f;
+  --amarelo: #c4d82e;
+  --amarelo-claro: #dbe876;
+  --azul-acinzentado: #8fb3b0;
+  --azul-claro: #a8c5d1;
+  --azul-escuro: #4a6272;
+  --texto-escuro: #2c3e2c;
+  --texto-medio: #6b7c6b;
+  --texto-claro: #ffffff;
+  --fundo-branco: #ffffff;
+  --fundo-cinza: #f5f7f5;
+}
+
+/* ===== DASHBOARD - CARDS PRINCIPAIS ===== */
+.main-card {
+  background: var(--fundo-branco) !important;
+}
+
+/* Remover bordas roxas */
+.main-card::before {
+  background: linear-gradient(180deg, var(--verde-medio) 0%, var(--verde-escuro) 100%) !important;
+}
+
+.main-card.balance.positive::before {
+  background: linear-gradient(180deg, var(--verde-medio) 0%, var(--verde-escuro) 100%) !important;
+}
+
+.main-card.balance.negative::before {
+  background: linear-gradient(180deg, #d9534f 0%, #c62828 100%) !important;
+}
+
+.main-card.weekly::before {
+  background: linear-gradient(180deg, var(--azul-acinzentado) 0%, var(--azul-escuro) 100%) !important;
+}
+
+.main-card.goals::before {
+  background: linear-gradient(180deg, var(--amarelo) 0%, #b8c428 100%) !important;
+}
+
+.main-card.house::before {
+  background: linear-gradient(180deg, var(--verde-claro) 0%, var(--verde-medio) 100%) !important;
+}
+
+/* Garantir fundo branco nos cards */
+.main-card .card-header {
+  background: transparent !important;
+  color: var(--texto-escuro) !important; 
+}
+
+/* ===== CARD DE ORÇAMENTO SEMANAL ===== */
+.budget-card {
+  background: linear-gradient(135deg, var(--verde-medio) 0%, var(--verde-escuro) 100%) !important;
+}
+
+.budget-card,
+.budget-card *,
+.budget-card h3,
+.budget-card p,
+.budget-card span,
+.budget-card .week-subtitle,
+.budget-card .budget-label,
+.budget-card .budget-amount,
+.budget-card .progress-percentage,
+.budget-card .progress-label {
+  color: var(--texto-claro) !important;
+}
+
+/* ===== TEXTOS DOS CARDS PRINCIPAIS ===== */
+.main-card .card-title,
+.main-card .card-label {
+  color: var(--texto-medio) !important;
+}
+
+.main-card .card-value {
+  color: var(--texto-escuro) !important;
+  font-weight: 700 !important;
+}
+
+.main-card .card-footer,
+.main-card .card-footer span,
+.main-card .card-subtitle {
+  color: var(--texto-medio) !important;
+}
+
+/* ===== PROGRESSO SEMANAL ===== */
+.card-progress,
+.progress-bar-container {
+  background: rgba(0, 0, 0, 0.1) !important;
+}
+
+.progress-bar {
+  background: linear-gradient(90deg, var(--verde-medio) 0%, var(--verde-claro) 100%) !important;
+}
+
+.progress-bar.over {
+  background: linear-gradient(90deg, #d9534f 0%, #ff8a80 100%) !important;
+}
+
+.progress-text {
+  color: var(--texto-escuro) !important;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar-header {
+  background: linear-gradient(135deg, var(--verde-escuro) 0%, var(--verde-medio) 100%) !important;
+}
+
+.sidebar-header,
+.sidebar-header *,
+.sidebar-header .logo-text,
+.sidebar-header .logo-text strong,
+.sidebar-header .logo-subtitle {
+  color: var(--texto-claro) !important;
+}
+
+.menu-link {
+  color: var(--texto-escuro) !important;
+}
+
+.menu-link:hover {
+  background: linear-gradient(90deg, rgba(90, 125, 90, 0.1) 0%, transparent 100%) !important;
+  color: var(--verde-escuro) !important;
+}
+
+.menu-link.active {
+  background: linear-gradient(90deg, rgba(90, 125, 90, 0.15) 0%, transparent 100%) !important;
+  color: var(--verde-escuro) !important;
+}
+
+/* ===== BOTÕES ===== */
+.btn-primary,
+.btn-submit,
+.btn-add-expense,
+.action-btn:not(.btn-cancel):not(.btn-danger),
+button:not(.btn-cancel):not(.btn-danger):not(.close-button):not(.hamburger-menu):not(.btn-delete-expense):not(.month-nav-btn):not(.btn-edit):not(.filter-tab) {
+  background: linear-gradient(135deg, var(--verde-medio) 0%, var(--verde-escuro) 100%) !important;
+  color: var(--texto-claro) !important;
+  border: none !important;
+}
+
+.btn-primary:hover,
+.btn-submit:hover {
+  background: linear-gradient(135deg, var(--verde-escuro) 0%, var(--verde-medio) 100%) !important;
+}
+
+.btn-edit {
+  background: linear-gradient(135deg, var(--azul-acinzentado) 0%, var(--azul-escuro) 100%) !important;
+  color: var(--texto-claro) !important;
+}
+
+/* ===== LINKS ===== */
+a:not(.btn):not(.menu-link),
+.card-link {
+  color: var(--verde-medio) !important;
+}
+
+a:not(.btn):hover,
+.card-link:hover {
+  color: var(--verde-escuro) !important;
+}
+
+/* ===== RESUMO MENSAL ===== */
+.summary-card.balance.positive {
+  background: var(--fundo-branco) !important;
+}
+
+.summary-card.balance.positive::before {
+  background: linear-gradient(180deg, var(--verde-medio) 0%, var(--verde-escuro) 100%) !important;
+}
+
+.summary-item.balance {
+  background: linear-gradient(135deg, var(--verde-medio) 0%, var(--verde-escuro) 100%) !important;
+}
+
+.summary-item.balance,
+.summary-item.balance *,
+.summary-item.balance .summary-label,
+.summary-item.balance .summary-value {
+  color: var(--texto-claro) !important;
+}
+
+.breakdown-total {
+  background: linear-gradient(135deg, var(--verde-medio) 0%, var(--verde-escuro) 100%) !important;
+}
+
+.breakdown-total,
+.breakdown-total * {
+  color: var(--texto-claro) !important;
+}
+
+/* ===== QUICK ACTIONS ===== */
+.quick-actions {
+  background: linear-gradient(135deg, var(--verde-medio) 0%, var(--verde-escuro) 100%) !important;
+}
+
+.quick-actions h3,
+.quick-actions *:not(.action-btn) {
+  color: var(--texto-claro) !important;
+}
+
+.action-btn {
+  background: rgba(255, 255, 255, 0.2) !important;
+  color: var(--texto-claro) !important;
+}
+
+.action-btn:hover {
+  background: rgba(255, 255, 255, 0.3) !important;
+}
+
+/* ===== INSIGHTS ===== */
+.insight-item.positive {
+  background: linear-gradient(135deg, #e8f5e9 0%, #f1f8f4 100%) !important;
+  border-left-color: var(--verde-medio) !important;
+}
+
+.insight-item.positive h4,
+.insight-item.positive p {
+  color: var(--verde-escuro) !important;
+}
+
+.insight-card {
+  background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%) !important;
+  border-left-color: var(--azul-escuro) !important;
+}
+
+.insight-card h3,
+.insight-card p {
+  color: var(--azul-escuro) !important;
+}
+
+/* ===== TEXTOS GERAIS ===== */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--texto-escuro) !important;
+}
+
+p, span:not(.toggle-slider), label {
+  color: var(--texto-medio) !important;
+}
+
+.card-value,
+.detail-value,
+.budget-amount {
+  color: var(--texto-escuro) !important;
+  font-weight: 700 !important;
+}
+
+/* ===== FUNDOS ===== */
+.dashboard-container,
+.settings-container,
+.goals-container,
+.wishlist-container,
+.weekly-container,
+.monthly-container {
+  background: var(--fundo-cinza) !important;
+}
+
+.dashboard-card,
+.settings-section,
+.goal-card,
+.wishlist-card {
+  background: var(--fundo-branco) !important;
+}
+
+/* ===== BADGES DE PRIORIDADE ===== */
+.goal-priority.alta,
+.wishlist-priority-dashboard.alta {
+  background: #ffebee !important;
+  color: #c62828 !important;
+}
+
+.goal-priority.media,
+.wishlist-priority-dashboard.media {
+  background: #fff3e0 !important;
+  color: #e65100 !important;
+}
+
+.goal-priority.baixa,
+.wishlist-priority-dashboard.baixa {
+  background: #e8f5e9 !important;
+  color: var(--verde-escuro) !important;
+}
+
+/* ===== FILTROS ===== */
+.filter-tab.active {
+  background: linear-gradient(135deg, var(--azul-acinzentado) 0%, var(--azul-claro) 100%) !important;
+  color: var(--texto-claro) !important;
+}
+
+/* ===== FORMULÁRIOS ===== */
+.form-input:focus {
+  border-color: var(--verde-medio) !important;
+}
+
+/* ===== ALERTAS ===== */
+.alert-success {
+  background: #e8f5e9 !important;
+  color: var(--verde-escuro) !important;
+  border-left-color: var(--verde-escuro) !important;
+}
+
+/* ===== FORÇAR REMOÇÃO DE ROXO ===== */
+.main-card[style*="667eea"],
+.main-card[style*="764ba2"],
+*[style*="667eea"],
+*[style*="764ba2"] {
+  background: var(--fundo-branco) !important;
+}
+
+/* Remove inline styles roxos */
+.main-card.weekly,
+.main-card.goals,
+.main-card.house,
+.main-card.balance {
+  background: var(--fundo-branco) !important;
+}

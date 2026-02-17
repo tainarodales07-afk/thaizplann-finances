@@ -1,0 +1,334 @@
+/* =========================
+   RESET / BASE
+   ========================= */
+* {
+  box-sizing: border-box;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #EAF7F2;
+  color: #3d5a3d;
+}
+
+/* =========================
+   AUTENTICAÇÃO
+   ========================= */
+.page-center {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 32px;
+  box-shadow: 0 18px 45px rgba(0,0,0,0.06);
+}
+
+.card.highlight {
+  background: linear-gradient(135deg, #5FC9A8, #4BB89A);
+  color: #fff;
+}
+
+.card.highlight span {
+  opacity: 0.9;
+}
+
+.card.highlight h2 {
+  font-size: 28px;
+  margin-top: 8px;
+}
+
+/* =========================
+   DASHBOARD LAYOUT
+   ========================= */
+.dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* =========================
+   SIDEBAR
+   ========================= */
+.sidebar {
+  width: 260px;
+  background: #ffffff;
+  padding: 24px;
+  border-right: 1px solid #E5E7EB;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32px;
+}
+
+.sidebar-brand {
+  font-size: 20px;
+  font-weight: 700;
+  color: #2F8F75;
+}
+
+.sidebar-brand span {
+  font-weight: 400;
+  font-size: 14px;
+  color:#f2f5fa;
+}
+
+.close-sidebar {
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  color: #DC2626;
+}
+
+/* Menu */
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.sidebar-menu a {
+  padding: 12px 14px;
+  border-radius: 10px;
+  color: #375150;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.sidebar-menu a:hover,
+.sidebar-menu a.active {
+  background: #EAF7F2;
+  color: #2F8F75;
+}
+
+/* Logout */
+.logout-btn {
+  margin-top: auto;
+  padding: 12px;
+  background: #FEE2E2;
+  color: #991B1B;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* =========================
+   CONTEÚDO
+   ========================= */
+.dashboard-content {
+  flex: 1;
+  padding: 40px;
+  background: #F9FAFB;
+}
+
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.dashboard-header h1 {
+  margin: 0;
+}
+
+.dashboard- p {
+  color: #3d5a3d;
+  margin: 4px 0 0;
+}
+
+.menu-toggle {
+  background: none;
+  border: none;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+/* =========================
+   CARDS / BOXES
+   ========================= */
+.cards {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.box {
+  background: #ffffff;
+  padding: 28px;
+  border-radius: 20px;
+  margin-bottom: 24px;
+}
+
+/* Distribuição */
+.dist {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px;
+  border-radius: 14px;
+  margin-top: 14px;
+  font-weight: 500;
+}
+
+.essencial { background: #ECFDF5; }
+.desejos   { background: #EFF6FF; }
+.poupanca  { background: #F5F3FF; }
+
+/* Resumo semanal */
+.weekly {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.danger {
+  color: #DC2626;
+}
+
+/* Alerta */
+.alert {
+  background: #FEF3C7;
+  color: #92400E;
+  padding: 16px;
+  border-radius: 14px;
+  font-weight: 500;
+}
+
+/* =========================
+   MOBILE
+   ========================= */
+@media (max-width: 900px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    transform: translateX(-100%);
+    z-index: 3000;
+    box-shadow: 4px 0 20px rgba(0,0,0,0.15);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+/* ===== CONTROLE DO MENU (TODAS AS TELAS) ===== */
+
+/* Sidebar fechada por padrão */
+.sidebar {
+  transform: translateX(-100%);
+  position: fixed;
+  top: 0;
+  width: 280px;
+  left: 0;
+  height: 100vh;
+  z-index: 3000;
+  color: black;
+}
+
+/* Sidebar aberta */
+.sidebar.open {
+  transform: translateX(0);
+}
+
+/* Botão ☰ sempre visível */
+.menu-toggle {
+  background: none;
+  border: none;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+/* Botão X dentro do menu */
+.close-sidebar {
+  background: none;
+  border: none;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  color: black;
+}
+
+body.menu-open {
+  overflow: hidden;
+}
+/*
+ require houses
+ */
+/* Alertas de erro */
+.alert-error {
+  background: #ffebee;
+  color: #c62828;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+  border-left: 4px solid #c62828;
+}
+
+.alert-success {
+  background: #e8f5e9;
+  color: #2e7d32;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+  border-left: 4px solid #2e7d32;
+} 
+/*
+ *= require goals
+ */
+ /*
+ *= require wishlists
+ */
+ /*
+ *= require weekly_expenses
+ */
+ /*
+ *= require monthly_summaries
+ */
+ /*
+ *= require settings
+ */
+ /*
+ *= require dashboard
+ */
+ .install-button {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 15px 25px;
+  background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 5px 20px rgba(76, 175, 80, 0.4);
+  z-index: 9999;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.install-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(76, 175, 80, 0.5);
+}

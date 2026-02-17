@@ -1,0 +1,16 @@
+<h2>Contas da casa</h2>
+
+<div class="bills-list">
+  <% @bills.each do |bill| %>
+    <div class="bill-card">
+      <strong><%= bill.name %></strong>
+      <p>Vencimento: <%= bill.due_date %></p>
+      <p>Valor total: R$ <%= bill.total_amount %></p>
+      <p>Status: <%= bill.status %></p>
+    </div>
+  <% end %>
+
+  <%= link_to "+ Adicionar nova conta",
+    new_house_bill_path(@house),
+    class: "add-bill-card" %>
+</div>

@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  user: one
+  description: MyString
+  amount: 9.99
+  category: MyString
+  spent_at: 2026-02-02
+
+two:
+  user: two
+  description: MyString
+  amount: 9.99
+  category: MyString
+  spent_at: 2026-02-02

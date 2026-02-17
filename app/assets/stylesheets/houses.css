@@ -1,0 +1,820 @@
+/* ===== PÁGINA DE BOAS-VINDAS ===== */
+.welcome-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #6ae7b3 0%, #077940 100%);
+  padding: 20px;
+}
+
+.welcome-card {
+  background: white;
+  border-radius: 20px;
+  padding: 50px;
+  max-width: 600px;
+  width: 100%;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  text-align: center;
+}
+
+.welcome-icon {
+  font-size: 80px;
+  margin-bottom: 20px;
+}
+
+.welcome-title {
+  font-size: 2rem;
+  color: #131212;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.welcome-subtitle {
+  font-size: 1.1rem;
+  color: #000000;
+  margin-bottom: 40px;
+  line-height: 1.6;
+}
+
+.welcome-features {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 40px;
+  gap: 20px;
+}
+
+.feature-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.feature-icon {
+  font-size: 2rem;
+}
+
+.feature-item span:last-child {
+  font-size: 0.9rem;
+  color: #070606;
+}
+
+.welcome-form {
+  margin-top: 30px;
+}
+
+.form-group {
+  margin-bottom: 25px;
+  text-align: left;
+}
+
+.form-label {
+  display: block;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #000000;
+  margin-bottom: 10px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 15px;
+  font-size: 1rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  transition: border-color 0.3s;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #0c5c34;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 15px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: white;
+  background: linear-gradient(135deg, #6ae7b3 0%, #077940 100%);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(102, 234, 190, 0.4);
+}
+
+/* ===== PÁGINA DA CASA ===== */
+.house-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 20px;
+}
+
+.house-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.house-header h1 {
+  font-size: 2rem;
+  color: #000000;
+  margin: 0;
+}
+
+.btn-create-house {
+  padding: 12px 24px;
+  background-color: #00897b;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: background-color 0.3s;
+}
+
+.btn-create-house:hover {
+  background-color: #00695c;
+}
+
+.house-card, .bills-card {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  margin-bottom: 30px;
+  overflow: hidden;
+}
+
+.card-header {
+  background: linear-gradient(135deg, #6ae7b3 0%, #077940 100%);
+  color: white;
+  padding: 20px 30px;
+}
+
+.card-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.card-body {
+  padding: 30px;
+}
+
+/* Membros */
+.house-members h3,
+.division-method h3 {
+  font-size: 1.1rem;
+  color: #000000;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.members-list {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.member-avatar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.avatar-initials {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6ae7b3 0%, #077940 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.member-name {
+  font-size: 0.9rem;
+  color: #000000;
+}
+
+.division-text {
+  font-size: 1rem;
+  color: #000000;
+  font-weight: 500;
+}
+
+.percentage-list {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0 0;
+}
+
+.percentage-list li {
+  padding: 8px 0;
+  color: #555;
+}
+
+/* Convite */
+.invite-section {
+  margin-top: 30px;
+  padding-top: 30px;
+  border-top: 1px solid #e0e0e0;
+}
+
+.btn-invite {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  background-color: #00897b;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: background-color 0.3s;
+}
+
+.btn-invite:hover {
+  background-color: #00695c;
+}
+
+/* Contas */
+.bills-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.bill-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  background: #f8f9fa;
+  border-radius: 10px;
+  transition: box-shadow 0.3s;
+}
+
+.bill-item:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.bill-info h4 {
+  margin: 0 0 5px 0;
+  font-size: 1.1rem;
+  color: #000000;
+}
+
+.bill-date {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #000000;
+}
+
+.bill-amount {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.amount-label {
+  font-size: 0.8rem;
+  color: #000000;
+}
+
+.amount-value {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #00897b;
+}
+
+.bill-status {
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.bill-status.paid {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+}
+
+.bill-status.pending {
+  background-color: #fff3e0;
+  color: #e65100;
+}
+
+.no-bills {
+  text-align: center;
+  color: #0c0b0b;
+  padding: 40px 20px;
+  font-style: italic;
+}
+
+.btn-add-bill {
+  width: 100%;
+  padding: 20px;
+  border: 2px dashed #ccc;
+  background: white;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 1rem;
+  color: #000000;
+  transition: all 0.3s;
+}
+
+.btn-add-bill:hover {
+  border-color: #0c5c34;
+  color: #0c5c34;
+  background: #f8f9ff;
+}
+
+.plus-icon {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+/* ===== PÁGINA DE CONVITE ===== */
+.invite-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #6ae7b3 0%, #077940 100%);
+  padding: 20px;
+}
+
+.invite-card {
+  background: white;
+  border-radius: 20px;
+  padding: 50px;
+  max-width: 600px;
+  width: 100%;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  text-align: center;
+}
+
+.invite-icon {
+  font-size: 80px;
+  margin-bottom: 20px;
+}
+
+.invite-card h1 {
+  font-size: 1.8rem;
+  color: #000000;
+  margin-bottom: 15px;
+}
+
+.invite-subtitle {
+  font-size: 1rem;
+  color: #080808;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+.invite-link-box {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.invite-link-input {
+  flex: 1;
+  padding: 15px;
+  font-size: 0.95rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  background: #f8f9fa;
+}
+
+.btn-copy {
+  padding: 15px 24px;
+  background-color: #00897b;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.btn-copy:hover {
+  background-color: #00695c;
+}
+
+.btn-secondary {
+  display: inline-block;
+  padding: 12px 24px;
+  background-color: #e0e0e0;
+  color: #000000;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: background-color 0.3s;
+}
+
+.btn-secondary:hover {
+  background-color: #d0d0d0;
+}
+/* ===== MENU HAMBÚRGUER NA CASA VIRTUAL ===== */
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.hamburger-menu {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition: transform 0.3s ease;
+}
+
+.hamburger-menu:hover {
+  transform: scale(1.1);
+}
+
+.hamburger-menu span {
+  display: block;
+  width: 28px;
+  height: 3px;
+  background: linear-gradient(135deg, #6ae7b3 0%, #077940 100%);
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
+
+.hamburger-menu:hover span {
+  background: linear-gradient(135deg, #6ae7b3 0%, #077940 100%);
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .house-header {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .header-left {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .header-left h1 {
+    font-size: 1.5rem;
+  }
+
+  .btn-create-house {
+    width: 100%;
+    text-align: center;
+  }
+}
+/* ===== HAMBÚRGUER FIXO (TELA DE BOAS-VINDAS) ===== */
+.hamburger-menu-fixed {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  background: white;
+  border: none;
+  cursor: pointer;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  z-index: 100;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hamburger-menu-fixed:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.hamburger-menu-fixed span {
+  display: block;
+  width: 28px;
+  height: 3px;
+  background: linear-gradient(135deg, #6ae7b3 0%, #077940 100%);
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
+
+.hamburger-menu-fixed:hover span {
+  background: linear-gradient(135deg, #6ae7b3 0%, #077940 100%);
+}
+/* ===== MODAL ===== */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal.active {
+  display: flex;
+}
+
+.modal-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(5px);
+}
+
+.modal-content {
+  position: relative;
+  background: white;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: modalSlideIn 0.3s ease;
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-50px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-header {
+  background: linear-gradient(135deg, #6ae7b3 0%, #077940 100%);
+  color: white;
+  padding: 25px 30px;
+  border-radius: 20px 20px 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.modal-close {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: white;
+  font-size: 1.8rem;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s;
+}
+
+.modal-close:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* ===== FORMULÁRIO ===== */
+.bill-form {
+  padding: 30px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #070707;
+  margin-bottom: 8px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 12px 15px;
+  font-size: 1rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  transition: border-color 0.3s;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #0ea861;
+}
+
+/* ===== TOGGLE SWITCH ===== */
+.form-group-toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  background: #f8f9fa;
+  border-radius: 10px;
+  margin-bottom: 25px;
+}
+
+.toggle-label-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.toggle-label-group .form-label {
+  margin: 0;
+}
+
+.toggle-hint {
+  font-size: 0.85rem;
+  color: #000000;
+}
+
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 60px;
+  height: 30px;
+  flex-shrink: 0;
+}
+
+.toggle-input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: 0.4s;
+  border-radius: 30px;
+}
+
+.toggle-slider:before {
+  position: absolute;
+  content: "";
+  height: 22px;
+  width: 22px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  transition: 0.4s;
+  border-radius: 50%;
+}
+
+.toggle-input:checked + .toggle-slider {
+  background: linear-gradient(135deg, #6ae7b3 0%, #077940 100%);
+}
+
+.toggle-input:checked + .toggle-slider:before {
+  transform: translateX(30px);
+}
+
+/* ===== AÇÕES DO MODAL ===== */
+.modal-actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.btn-cancel {
+  flex: 1;
+  padding: 12px;
+  background: #e0e0e0;
+  color: #0e0d0d;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn-cancel:hover {
+  background: #d0d0d0;
+}
+
+.btn-submit {
+  flex: 1;
+  padding: 12px;
+  background: linear-gradient(135deg, #6ae7b3 0%, #077940 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(13, 80, 22, 0.4);
+}
+
+/* ===== BADGES E AÇÕES DAS CONTAS ===== */
+.bill-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin-top: 5px;
+}
+
+.bill-badge.shared {
+  background: #e3f2fd;
+  color: #6ae7b3;
+}
+
+.bill-badge.individual {
+  background: #fff3e0;
+  color: #e65100;
+}
+
+.bill-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-delete-bill {
+  background: #ffebee;
+  color: #c62828;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s;
+}
+
+.btn-delete-bill:hover {
+  background: #ffcdd2;
+}
+/* Toggle desabilitado */
+.toggle-switch.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.toggle-switch.disabled .toggle-slider {
+  cursor: not-allowed;
+  background-color: #ddd;
+}
+
+.toggle-switch.disabled .toggle-input:checked + .toggle-slider {
+  background-color: #ddd;
+}
+.amount-total {
+  display: block;
+  font-size: 0.8rem;
+  color: #000000;
+  margin-top: 4px;
+}

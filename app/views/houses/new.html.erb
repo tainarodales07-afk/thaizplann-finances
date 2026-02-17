@@ -1,0 +1,47 @@
+<!-- Botão hambúrguer no topo -->
+<button class="hamburger-menu-fixed" onclick="toggleSidebar()">
+  <span></span>
+  <span></span>
+  <span></span>
+</button>
+
+<div class="welcome-container">
+  <div class="welcome-card">
+    <div class="welcome-icon">🏡</div>
+    
+    <h1 class="welcome-title">Bem-vindo à sua Casa Virtual!</h1>
+    
+    <p class="welcome-subtitle">
+      Organize suas contas de forma inteligente e compartilhe despesas com quem mora com você.
+    </p>
+
+    <div class="welcome-features">
+      <div class="feature-item">
+        <span class="feature-icon">💰</span>
+        <span>Controle suas contas</span>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">👥</span>
+        <span>Compartilhe despesas</span>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">📊</span>
+        <span>Visualize gastos</span>
+      </div>
+    </div>
+
+    <%= form_with(model: @house, class: "welcome-form") do |form| %>
+      <div class="form-group">
+        <%= form.label :name, "Dê um nome para sua casa:", class: "form-label" %>
+        <%= form.text_field :name, 
+            placeholder: "Ex: Apartamento Centro, Casa da Família...", 
+            class: "form-input",
+            required: true %>
+      </div>
+
+      <div class="form-actions">
+        <%= form.submit "Criar Minha Casa Virtual", class: "btn-primary" %>
+      </div>
+    <% end %>
+  </div>
+</div>

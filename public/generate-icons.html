@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Gerar Ícones ThaizPlann</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      text-align: center;
+    }
+    canvas {
+      border: 1px solid #ddd;
+      margin: 10px;
+    }
+    .instructions {
+      background: #f0f0f0;
+      padding: 20px;
+      border-radius: 10px;
+      margin: 20px;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <h1>Gerador de Ícones ThaizPlann</h1>
+  <p>Clique com botão direito em cada ícone e "Salvar imagem como..."</p>
+  
+  <div id="icons"></div>
+  
+  <div class="instructions">
+    <h3>Instruções:</h3>
+    <ol>
+      <li>Clique com botão direito em cada ícone</li>
+      <li>Selecione "Salvar imagem como..."</li>
+      <li>Salve com o nome indicado (ex: icon-72x72.png)</li>
+      <li>Coloque todos os arquivos na pasta <strong>public/</strong> do projeto</li>
+    </ol>
+  </div>
+
+  <script>
+    const sizes = [72, 96, 128, 144, 152, 192, 384, 512];
+    const iconsDiv = document.getElementById('icons');
+
+    sizes.forEach(size => {
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+
+      // Gradiente de fundo
+      const gradient = ctx.createLinearGradient(0, 0, size, size);
+      gradient.addColorStop(0, '#667eea');
+      gradient.addColorStop(1, '#764ba2');
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, size, size);
+
+      // Ícone de dinheiro
+      ctx.fillStyle = 'white';
+      ctx.font = `bold ${size * 0.5}px Arial`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('💰', size / 2, size / 2);
+
+      // Adicionar à página
+      const container = document.createElement('div');
+      container.style.display = 'inline-block';
+      container.style.margin = '10px';
+      
+      const label = document.createElement('p');
+      label.textContent = `icon-${size}x${size}.png`;
+      label.style.fontSize = '12px';
+      label.style.margin = '5px';
+      
+      container.appendChild(canvas);
+      container.appendChild(label);
+      iconsDiv.appendChild(container);
+    });
+  </script>
+</body>
+</html>

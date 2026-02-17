@@ -1,0 +1,20 @@
+<h2>Nova conta</h2>
+
+<%= form_with model: [@house, @bill] do |f| %>
+  <div>
+    <%= f.label :name, "Nome da conta" %>
+    <%= f.text_field :name %>
+  </div>
+
+  <div>
+    <%= f.label :total_amount, "Valor total" %>
+    <%= f.number_field :total_amount, step: 0.01 %>
+  </div>
+
+  <div>
+    <%= f.label :due_date, "Data de vencimento" %>
+    <%= f.date_field :due_date %>
+  </div>
+
+  <%= f.submit "Salvar conta" %>
+<% end %>
