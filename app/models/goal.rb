@@ -21,9 +21,9 @@ class Goal < ApplicationRecord
     when 26..50
       "#2196f3" # Azul
     when 51..75
-      "#9c27b0" # Roxo
+      "#5a7d5a" # Verde médio
     else
-      "#4caf50" # Verde
+      "#c4d82e" # Verde claro
     end
   end
 

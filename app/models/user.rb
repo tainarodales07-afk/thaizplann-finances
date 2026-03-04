@@ -22,3 +22,4 @@ class User < ApplicationRecord
       create_budget_config(monthly_income: 0, payment_day: 5)
   end
 end
+

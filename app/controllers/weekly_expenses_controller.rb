@@ -6,7 +6,7 @@ class WeeklyExpensesController < ApplicationController
     @budget_config = current_user.budget_config || current_user.create_budget_config(monthly_income: 0, payment_day: 5)
 
     @current_week_expenses = current_user.weekly_expenses.current_week.order(spent_at: :desc)
-    @expenses_by_category = @current_week_expenses.group(:category).sum(:amount)
+    @expenses_by_category = current_user.weekly_expenses.current_week.group(:category).sum(:amount)
 
     # Informações da semana
     @week_start = Date.today.beginning_of_week
