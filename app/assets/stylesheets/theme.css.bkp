@@ -1,320 +1,336 @@
-/* ===== PALETA DE CORES ===== */
+/* =========================
+   THEME - ThaizPlann Finances
+   Variáveis CSS e estilos globais
+   ========================= */
 
 :root {
+  /* Paleta de Cores Oficial */
   --verde-escuro: #3d5a3d;
   --verde-medio: #5a7d5a;
   --verde-claro: #8fbc8f;
-  --amarelo: #c4d82e;
-  --amarelo-claro: #dbe876;
+  --amarelo-limao: #c4d82e;
   --azul-acinzentado: #8fb3b0;
   --azul-claro: #a8c5d1;
-  --azul-escuro: #4a6272;
-  --texto-escuro: #2c3e2c;
-  --texto-medio: #6b7c6b;
-  --texto-claro: #ffffff;
-  --fundo-branco: #ffffff;
-  --fundo-cinza: #f5f7f5;
+  
+  /* Fundos */
+  --fundo-pagina: #e8f0e8;
+  --fundo-card: #ffffff;
+  --fundo-input: #f4faf4;
+  --fundo-hover: #e8f0e8;
+  --fundo-alternativo: #c8ddc8;
+  
+  /* Gradientes */
+  --gradiente-verde: linear-gradient(135deg, #3d5a3d 0%, #5a7d5a 100%);
+  --gradiente-fundo: linear-gradient(145deg, #dce9dc 0%, #e8f0e8 50%, #c8ddc8 100%);
+  
+  /* Status Colors */
+  --sucesso: #2e7d32;
+  --sucesso-bg: #e8f5e9;
+  --alerta: #e65100;
+  --alerta-bg: #fff3e0;
+  --erro: #c62828;
+  --erro-bg: #ffebee;
+  
+  /* Sombras */
+  --sombra-leve: 0 2px 8px rgba(61, 90, 61, 0.15);
+  --sombra-media: 0 2px 10px rgba(61, 90, 61, 0.15);
+  --sombra-forte: 0 8px 20px rgba(61, 90, 61, 0.25);
+  --sombra-hover: 0 10px 25px rgba(61, 90, 61, 0.25);
+  
+  /* Transições */
+  --transicao-rapida: 0.15s ease;
+  --transicao-normal: 0.2s ease;
+  --transicao-lenta: 0.3s ease;
+  
+  /* Bordas */
+  --borda-pequena: 8px;
+  --borda-media: 12px;
+  --borda-grande: 15px;
+  --borda-extra: 20px;
+  --borda-card: 28px;
+  
+  /* Espaçamentos */
+  --espaco-xs: 5px;
+  --espaco-sm: 10px;
+  --espaco-md: 15px;
+  --espaco-lg: 20px;
+  --espaco-xl: 30px;
+  
+  /* Fonte */
+  --fonte-principal: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
-/* ===== DASHBOARD - CARDS PRINCIPAIS ===== */
-.main-card {
-  background: var(--fundo-branco) !important;
+/* =========================
+   RESET GLOBAL
+   ========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-/* Remover bordas roxas */
-.main-card::before {
-  background: linear-gradient(180deg, var(--verde-medio) 0%, var(--verde-escuro) 100%) !important;
+html {
+  scroll-behavior: smooth;
 }
 
-.main-card.balance.positive::before {
-  background: linear-gradient(180deg, var(--verde-medio) 0%, var(--verde-escuro) 100%) !important;
+body {
+  font-family: var(--fonte-principal);
+  background: var(--fundo-pagina);
+  color: var(--verde-escuro);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-.main-card.balance.negative::before {
-  background: linear-gradient(180deg, #d9534f 0%, #c62828 100%) !important;
-}
-
-.main-card.weekly::before {
-  background: linear-gradient(180deg, var(--azul-acinzentado) 0%, var(--azul-escuro) 100%) !important;
-}
-
-.main-card.goals::before {
-  background: linear-gradient(180deg, var(--amarelo) 0%, #b8c428 100%) !important;
-}
-
-.main-card.house::before {
-  background: linear-gradient(180deg, var(--verde-claro) 0%, var(--verde-medio) 100%) !important;
-}
-
-/* Garantir fundo branco nos cards */
-.main-card .card-header {
-  background: transparent !important;
-  color: var(--texto-escuro) !important; 
-}
-
-/* ===== CARD DE ORÇAMENTO SEMANAL ===== */
-.budget-card {
-  background: linear-gradient(135deg, var(--verde-medio) 0%, var(--verde-escuro) 100%) !important;
-}
-
-.budget-card,
-.budget-card *,
-.budget-card h3,
-.budget-card p,
-.budget-card span,
-.budget-card .week-subtitle,
-.budget-card .budget-label,
-.budget-card .budget-amount,
-.budget-card .progress-percentage,
-.budget-card .progress-label {
-  color: var(--texto-claro) !important;
-}
-
-/* ===== TEXTOS DOS CARDS PRINCIPAIS ===== */
-.main-card .card-title,
-.main-card .card-label {
-  color: var(--texto-medio) !important;
-}
-
-.main-card .card-value {
-  color: var(--texto-escuro) !important;
-  font-weight: 700 !important;
-}
-
-.main-card .card-footer,
-.main-card .card-footer span,
-.main-card .card-subtitle {
-  color: var(--texto-medio) !important;
-}
-
-/* ===== PROGRESSO SEMANAL ===== */
-.card-progress,
-.progress-bar-container {
-  background: rgba(0, 0, 0, 0.1) !important;
-}
-
-.progress-bar {
-  background: linear-gradient(90deg, var(--verde-medio) 0%, var(--verde-claro) 100%) !important;
-}
-
-.progress-bar.over {
-  background: linear-gradient(90deg, #d9534f 0%, #ff8a80 100%) !important;
-}
-
-.progress-text {
-  color: var(--texto-escuro) !important;
-}
-
-/* ===== SIDEBAR ===== */
-.sidebar-header {
-  background: linear-gradient(135deg, var(--verde-escuro) 0%, var(--verde-medio) 100%) !important;
-}
-
-.sidebar-header,
-.sidebar-header *,
-.sidebar-header .logo-text,
-.sidebar-header .logo-text strong,
-.sidebar-header .logo-subtitle {
-  color: var(--texto-claro) !important;
-}
-
-.menu-link {
-  color: var(--texto-escuro) !important;
-}
-
-.menu-link:hover {
-  background: linear-gradient(90deg, rgba(90, 125, 90, 0.1) 0%, transparent 100%) !important;
-  color: var(--verde-escuro) !important;
-}
-
-.menu-link.active {
-  background: linear-gradient(90deg, rgba(90, 125, 90, 0.15) 0%, transparent 100%) !important;
-  color: var(--verde-escuro) !important;
-}
-
-/* ===== BOTÕES ===== */
-.btn-primary,
-.btn-submit,
-.btn-add-expense,
-.action-btn:not(.btn-cancel):not(.btn-danger),
-button:not(.btn-cancel):not(.btn-danger):not(.close-button):not(.hamburger-menu):not(.btn-delete-expense):not(.month-nav-btn):not(.btn-edit):not(.filter-tab) {
-  background: linear-gradient(135deg, var(--verde-medio) 0%, var(--verde-escuro) 100%) !important;
-  color: var(--texto-claro) !important;
-  border: none !important;
-}
-
-.btn-primary:hover,
-.btn-submit:hover {
-  background: linear-gradient(135deg, var(--verde-escuro) 0%, var(--verde-medio) 100%) !important;
-}
-
-.btn-edit {
-  background: linear-gradient(135deg, var(--azul-acinzentado) 0%, var(--azul-escuro) 100%) !important;
-  color: var(--texto-claro) !important;
-}
-
-/* ===== LINKS ===== */
-a:not(.btn):not(.menu-link),
-.card-link {
-  color: var(--verde-medio) !important;
-}
-
-a:not(.btn):hover,
-.card-link:hover {
-  color: var(--verde-escuro) !important;
-}
-
-/* ===== RESUMO MENSAL ===== */
-.summary-card.balance.positive {
-  background: var(--fundo-branco) !important;
-}
-
-.summary-card.balance.positive::before {
-  background: linear-gradient(180deg, var(--verde-medio) 0%, var(--verde-escuro) 100%) !important;
-}
-
-.summary-item.balance {
-  background: linear-gradient(135deg, var(--verde-medio) 0%, var(--verde-escuro) 100%) !important;
-}
-
-.summary-item.balance,
-.summary-item.balance *,
-.summary-item.balance .summary-label,
-.summary-item.balance .summary-value {
-  color: var(--texto-claro) !important;
-}
-
-.breakdown-total {
-  background: linear-gradient(135deg, var(--verde-medio) 0%, var(--verde-escuro) 100%) !important;
-}
-
-.breakdown-total,
-.breakdown-total * {
-  color: var(--texto-claro) !important;
-}
-
-/* ===== QUICK ACTIONS ===== */
-.quick-actions {
-  background: linear-gradient(135deg, var(--verde-medio) 0%, var(--verde-escuro) 100%) !important;
-}
-
-.quick-actions h3,
-.quick-actions *:not(.action-btn) {
-  color: var(--texto-claro) !important;
-}
-
-.action-btn {
-  background: rgba(255, 255, 255, 0.2) !important;
-  color: var(--texto-claro) !important;
-}
-
-.action-btn:hover {
-  background: rgba(255, 255, 255, 0.3) !important;
-}
-
-/* ===== INSIGHTS ===== */
-.insight-item.positive {
-  background: linear-gradient(135deg, #e8f5e9 0%, #f1f8f4 100%) !important;
-  border-left-color: var(--verde-medio) !important;
-}
-
-.insight-item.positive h4,
-.insight-item.positive p {
-  color: var(--verde-escuro) !important;
-}
-
-.insight-card {
-  background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%) !important;
-  border-left-color: var(--azul-escuro) !important;
-}
-
-.insight-card h3,
-.insight-card p {
-  color: var(--azul-escuro) !important;
-}
-
-/* ===== TEXTOS GERAIS ===== */
+/* =========================
+   TIPOGRAFIA
+   ========================= */
 h1, h2, h3, h4, h5, h6 {
-  color: var(--texto-escuro) !important;
+  color: var(--verde-escuro);
+  font-weight: 700;
+  line-height: 1.2;
 }
 
-p, span:not(.toggle-slider), label {
-  color: var(--texto-medio) !important;
+h1 { font-size: 2rem; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.25rem; }
+h4 { font-size: 1.1rem; }
+h5 { font-size: 1rem; }
+h6 { font-size: 0.9rem; }
+
+p {
+  color: var(--verde-medio);
 }
 
-.card-value,
-.detail-value,
-.budget-amount {
-  color: var(--texto-escuro) !important;
-  font-weight: 700 !important;
+a {
+  color: var(--verde-medio);
+  text-decoration: none;
+  transition: color var(--transicao-normal);
 }
 
-/* ===== FUNDOS ===== */
-.dashboard-container,
-.settings-container,
-.goals-container,
-.wishlist-container,
-.weekly-container,
-.monthly-container {
-  background: var(--fundo-cinza) !important;
+a:hover {
+  color: var(--verde-escuro);
 }
 
-.dashboard-card,
-.settings-section,
-.goal-card,
-.wishlist-card {
-  background: var(--fundo-branco) !important;
+/* =========================
+   UTILITÁRIOS DE CORES
+   ========================= */
+.text-primary { color: var(--verde-escuro) !important; }
+.text-secondary { color: var(--verde-medio) !important; }
+.text-accent { color: var(--amarelo-limao) !important; }
+.text-success { color: var(--sucesso) !important; }
+.text-warning { color: var(--alerta) !important; }
+.text-danger { color: var(--erro) !important; }
+
+.bg-primary { background: var(--verde-escuro) !important; }
+.bg-secondary { background: var(--verde-medio) !important; }
+.bg-light { background: var(--fundo-card) !important; }
+.bg-success { background: var(--sucesso-bg) !important; }
+.bg-warning { background: var(--alerta-bg) !important; }
+.bg-danger { background: var(--erro-bg) !important; }
+
+/* =========================
+   UTILITÁRIOS DE ESPAÇAMENTO
+   ========================= */
+.m-0 { margin: 0 !important; }
+.mt-1 { margin-top: var(--espaco-xs) !important; }
+.mt-2 { margin-top: var(--espaco-sm) !important; }
+.mt-3 { margin-top: var(--espaco-md) !important; }
+.mt-4 { margin-top: var(--espaco-lg) !important; }
+.mt-5 { margin-top: var(--espaco-xl) !important; }
+
+.mb-1 { margin-bottom: var(--espaco-xs) !important; }
+.mb-2 { margin-bottom: var(--espaco-sm) !important; }
+.mb-3 { margin-bottom: var(--espaco-md) !important; }
+.mb-4 { margin-bottom: var(--espaco-lg) !important; }
+.mb-5 { margin-bottom: var(--espaco-xl) !important; }
+
+.p-0 { padding: 0 !important; }
+.p-1 { padding: var(--espaco-xs) !important; }
+.p-2 { padding: var(--espaco-sm) !important; }
+.p-3 { padding: var(--espaco-md) !important; }
+.p-4 { padding: var(--espaco-lg) !important; }
+.p-5 { padding: var(--espaco-xl) !important; }
+
+/* =========================
+   UTILITÁRIOS DE DISPLAY
+   ========================= */
+.d-none { display: none !important; }
+.d-block { display: block !important; }
+.d-flex { display: flex !important; }
+.d-grid { display: grid !important; }
+
+.flex-column { flex-direction: column !important; }
+.flex-row { flex-direction: row !important; }
+.align-center { align-items: center !important; }
+.justify-center { justify-content: center !important; }
+.justify-between { justify-content: space-between !important; }
+
+/* =========================
+   SCROLLBAR PERSONALIZADO
+   ========================= */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
 }
 
-/* ===== BADGES DE PRIORIDADE ===== */
-.goal-priority.alta,
-.wishlist-priority-dashboard.alta {
-  background: #ffebee !important;
-  color: #c62828 !important;
+::-webkit-scrollbar-track {
+  background: var(--fundo-input);
+  border-radius: 10px;
 }
 
-.goal-priority.media,
-.wishlist-priority-dashboard.media {
-  background: #fff3e0 !important;
-  color: #e65100 !important;
+::-webkit-scrollbar-thumb {
+  background: var(--verde-claro);
+  border-radius: 10px;
 }
 
-.goal-priority.baixa,
-.wishlist-priority-dashboard.baixa {
-  background: #e8f5e9 !important;
-  color: var(--verde-escuro) !important;
+::-webkit-scrollbar-thumb:hover {
+  background: var(--verde-medio);
 }
 
-/* ===== FILTROS ===== */
-.filter-tab.active {
-  background: linear-gradient(135deg, var(--azul-acinzentado) 0%, var(--azul-claro) 100%) !important;
-  color: var(--texto-claro) !important;
+/* =========================
+   SELEÇÃO DE TEXTO
+   ========================= */
+::selection {
+  background: var(--verde-claro);
+  color: var(--verde-escuro);
 }
 
-/* ===== FORMULÁRIOS ===== */
-.form-input:focus {
-  border-color: var(--verde-medio) !important;
+::-moz-selection {
+  background: var(--verde-claro);
+  color: var(--verde-escuro);
 }
 
-/* ===== ALERTAS ===== */
-.alert-success {
-  background: #e8f5e9 !important;
-  color: var(--verde-escuro) !important;
-  border-left-color: var(--verde-escuro) !important;
+/* =========================
+   FOCUS OUTLINE
+   ========================= */
+*:focus {
+  outline: none;
 }
 
-/* ===== FORÇAR REMOÇÃO DE ROXO ===== */
-.main-card[style*="667eea"],
-.main-card[style*="764ba2"],
-*[style*="667eea"],
-*[style*="764ba2"] {
-  background: var(--fundo-branco) !important;
+*:focus-visible {
+  outline: 2px solid var(--verde-medio);
+  outline-offset: 2px;
 }
 
-/* Remove inline styles roxos */
-.main-card.weekly,
-.main-card.goals,
-.main-card.house,
-.main-card.balance {
-  background: var(--fundo-branco) !important;
+/* =========================
+   ANIMAÇÕES GLOBAIS
+   ========================= */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { 
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to { 
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.4s ease;
+}
+
+.animate-slide-in {
+  animation: slideIn 0.3s ease;
+}
+
+/* =========================
+   ESTADOS DE CARREGAMENTO
+   ========================= */
+.loading {
+  position: relative;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border: 3px solid var(--verde-claro);
+  border-top-color: var(--verde-escuro);
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* =========================
+   DISABLED STATE
+   ========================= */
+.disabled,
+[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed !important;
+  pointer-events: none;
+}
+
+/* =========================
+   IMPRESSÃO
+   ========================= */
+@media print {
+  body {
+    background: white;
+  }
+  
+  .no-print {
+    display: none !important;
+  }
+  
+  .sidebar,
+  .hamburger-menu,
+  .btn-logout {
+    display: none !important;
+  }
+}
+
+/* =========================
+   RESPONSIVO BASE
+   ========================= */
+@media (max-width: 768px) {
+  :root {
+    font-size: 14px;
+  }
+  
+  h1 { font-size: 1.5rem; }
+  h2 { font-size: 1.25rem; }
+  h3 { font-size: 1.1rem; }
+}
+
+@media (max-width: 480px) {
+  :root {
+    font-size: 13px;
+  }
 }

@@ -8,7 +8,7 @@
 
 body {
   margin: 0;
-  background: #EAF7F2;
+  background: #eaf2ea;
   color: #3d5a3d;
 }
 
@@ -26,11 +26,11 @@ body {
   background: #ffffff;
   border-radius: 24px;
   padding: 32px;
-  box-shadow: 0 18px 45px rgba(0,0,0,0.06);
+  box-shadow: 0 18px 45px rgba(61, 90, 61, 0.10);
 }
 
 .card.highlight {
-  background: linear-gradient(135deg, #5FC9A8, #4BB89A);
+  background: linear-gradient(135deg, #5a7d5a, #3d5a3d);
   color: #fff;
 }
 
@@ -58,7 +58,7 @@ body {
   width: 260px;
   background: #ffffff;
   padding: 24px;
-  border-right: 1px solid #E5E7EB;
+  border-right: 1px solid #d6e8d6;
   display: flex;
   flex-direction: column;
   transition: transform 0.3s ease;
@@ -74,13 +74,13 @@ body {
 .sidebar-brand {
   font-size: 20px;
   font-weight: 700;
-  color: #2F8F75;
+  color: #3d5a3d;
 }
 
 .sidebar-brand span {
   font-weight: 400;
   font-size: 14px;
-  color:#f2f5fa;
+  color: #5a7d5a;
 }
 
 .close-sidebar {
@@ -102,15 +102,15 @@ body {
 .sidebar-menu a {
   padding: 12px 14px;
   border-radius: 10px;
-  color: #375150;
+  color: #3d5a3d;
   text-decoration: none;
   font-weight: 500;
 }
 
 .sidebar-menu a:hover,
 .sidebar-menu a.active {
-  background: #EAF7F2;
-  color: #2F8F75;
+  background: #eaf2ea;
+  color: #3d5a3d;
 }
 
 /* Logout */
@@ -131,7 +131,7 @@ body {
 .dashboard-content {
   flex: 1;
   padding: 40px;
-  background: #F9FAFB;
+  background: #f5f9f5;
 }
 
 .dashboard-header {
@@ -184,9 +184,9 @@ body {
   font-weight: 500;
 }
 
-.essencial { background: #ECFDF5; }
-.desejos   { background: #EFF6FF; }
-.poupanca  { background: #F5F3FF; }
+.essencial { background: #eaf2ea; }
+.desejos   { background: #e8f0ee; }
+.poupanca  { background: #e6f0ed; }
 
 /* Resumo semanal */
 .weekly {
@@ -230,6 +230,7 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
 /* ===== CONTROLE DO MENU (TODAS AS TELAS) ===== */
 
 /* Sidebar fechada por padrão */
@@ -241,7 +242,7 @@ body {
   left: 0;
   height: 100vh;
   z-index: 3000;
-  color: black;
+  color: #3d5a3d;
 }
 
 /* Sidebar aberta */
@@ -264,12 +265,13 @@ body {
   font-size: 20px;
   font-weight: 700;
   cursor: pointer;
-  color: black;
+  color: #3d5a3d;
 }
 
 body.menu-open {
   overflow: hidden;
 }
+
 /*
  require houses
  */
@@ -285,50 +287,51 @@ body.menu-open {
 }
 
 .alert-success {
-  background: #e8f5e9;
-  color: #2e7d32;
+  background: #eaf2ea;
+  color: #3d5a3d;
   padding: 12px 16px;
   border-radius: 8px;
   margin-bottom: 20px;
   font-size: 0.9rem;
-  border-left: 4px solid #2e7d32;
-} 
+  border-left: 4px solid #3d5a3d;
+}
+
 /*
  *= require goals
  */
- /*
+/*
  *= require wishlists
  */
- /*
+/*
  *= require weekly_expenses
  */
- /*
+/*
  *= require monthly_summaries
  */
- /*
+/*
  *= require settings
  */
- /*
+/*
  *= require dashboard
  */
- .install-button {
+.install-button {
   position: fixed;
   bottom: 20px;
   right: 20px;
   padding: 15px 25px;
-  background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+  background: linear-gradient(135deg, #5a7d5a 0%, #3d5a3d 100%);
   color: white;
   border: none;
   border-radius: 50px;
   font-weight: 600;
   font-size: 1rem;
   cursor: pointer;
-  box-shadow: 0 5px 20px rgba(76, 175, 80, 0.4);
+  box-shadow: 0 5px 20px rgba(61, 90, 61, 0.4);
   z-index: 9999;
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .install-button:hover {
   transform: translateY(-3px);
-  box-shadow: 0 8px 25px rgba(76, 175, 80, 0.5);
+  box-shadow: 0 8px 25px rgba(61, 90, 61, 0.5);
 }

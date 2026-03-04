@@ -1,17 +1,19 @@
 <div class="page-center">
   <div class="card">
     <div class="brand">
-      ThaizPlann Finances
+      <div class="logo-circle">
+        <span class="logo-t">T</span>
+        <span class="logo-bars">
+          <span class="bar bar1"></span>
+          <span class="bar bar2"></span>
+          <span class="bar bar3"></span>
+        </span>
+      </div>
+      <div class="logo-name">ThaizPlann</div>
+      <div class="logo-sub">Finances</div>
     </div>
-
-    <p class="subtitle">
-      Vamos começar?
-    </p>
-
-    <p>
-      Você já possui cadastro ou é a primeira vez aqui?
-    </p>
-
+    <p class="subtitle">Vamos começar?</p>
+    <p>Você já possui cadastro ou é a primeira vez aqui?</p>
     <div style="display: flex; flex-direction: column; gap: 12px;">
       <%= link_to "Já tenho cadastro", login_path, class: "btn-primary" %>
       <%= link_to "Quero me cadastrar", new_user_path, class: "btn-primary" %>

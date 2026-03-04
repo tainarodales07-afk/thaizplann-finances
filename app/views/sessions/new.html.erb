@@ -1,34 +1,31 @@
 <div class="page-center">
   <div class="card">
-    <div class="brand">ThaizPlann Finanças</div>
+    <div class="brand">
+      <div class="logo-circle">
+        <span class="logo-t">T</span>
+        <span class="logo-bars">
+          <span class="bar bar1"></span>
+          <span class="bar bar2"></span>
+          <span class="bar bar3"></span>
+        </span>
+      </div>
+      <div class="logo-name">ThaizPlann</div>
+      <div class="logo-sub">Finances</div>
+    </div>
     <div class="subtitle">Acesse sua conta</div>
 
     <% if flash[:alert] %>
-      <div class="alert-error">
-        <%= flash[:alert] %>
-      </div>
+      <div class="alert-error"><%= flash[:alert] %></div>
     <% end %>
 
     <%= form_with url: login_path, local: true do |f| %>
-
-      <%= f.email_field :email,
-            placeholder: "Seu e-mail",
-            class: "input",
-            required: true,
-            autofocus: true %>
-
-      <%= f.password_field :password,
-            placeholder: "Sua senha",
-            class: "input",
-            required: true %>
-
+      <%= f.email_field :email, placeholder: "Seu e-mail", class: "input", required: true, autofocus: true %>
+      <%= f.password_field :password, placeholder: "Sua senha", class: "input", required: true %>
       <%= f.submit "Entrar", class: "btn-primary" %>
-
     <% end %>
 
     <div class="link">
-      Ainda não tem conta?
-      <%= link_to "Criar agora", new_user_path %>
+      Ainda não tem conta? <%= link_to "Criar agora", new_user_path %>
     </div>
   </div>
 </div>
